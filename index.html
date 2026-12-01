@@ -163,20 +163,7 @@ main.wrap{padding-bottom:110px}
 @keyframes lw{to{transform:translateX(100%)}}
 .view:not([hidden]){animation:vIn .45s cubic-bezier(.2,.9,.25,1.05)}
 @keyframes vIn{from{opacity:0;transform:translateY(14px)}}
-.jp{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .3s}
-.jp.on{opacity:1}.jp[hidden]{display:none}
-.jp-box{position:relative;width:min(380px,100%);background:radial-gradient(circle at 50% 0%,#3a1608,#17171C 70%);border:1.5px solid rgba(255,122,31,.55);border-radius:26px;padding:26px 22px 18px;text-align:center;display:grid;gap:12px;justify-items:center;transform:scale(.88) translateY(24px);transition:transform .45s cubic-bezier(.3,1.5,.4,1);box-shadow:0 30px 80px -20px rgba(255,122,31,.45)}
-.jp.on .jp-box{transform:none}
-.jp-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:var(--card2);color:var(--ink);display:grid;place-items:center}
-.jp-st{display:flex;gap:7px}.jp-st i{width:30px;height:30px;border-radius:50%;border:2px dashed rgba(255,255,255,.25)}
-.jp.on .jp-st i{animation:jpFill .5s cubic-bezier(.3,1.6,.4,1) forwards}
-.jp-st i:nth-child(1){animation-delay:.3s!important}.jp-st i:nth-child(2){animation-delay:.42s!important}.jp-st i:nth-child(3){animation-delay:.54s!important}.jp-st i:nth-child(4){animation-delay:.66s!important}.jp-st i:nth-child(5){animation-delay:.78s!important}
-.jp-st i:nth-child(6){border-color:var(--orange);animation:none!important}
 @keyframes jpFill{from{transform:scale(.4)}to{transform:none;border:0;background:linear-gradient(135deg,#FF7A1F,#E8321E);box-shadow:0 0 14px rgba(255,122,31,.7)}}
-.jp-box h3{margin:0;font-size:30px;font-weight:900;line-height:1.05;background:linear-gradient(90deg,#FF7A1F,#E8321E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.jp-box p{margin:0;color:var(--muted);max-width:30ch}
-.jp-box ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.jp-box li{border:1.5px dashed var(--orange);border-radius:999px;padding:5px 12px;font-size:13px}
-.jp-in{border:0;background:none;color:var(--orange);font-weight:700;font-size:14px;text-decoration:underline;padding:4px}
 .fil{height:8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden}.fil i{display:block;height:100%;width:var(--f,0%);background:repeating-linear-gradient(90deg,#FF7A1F 0 10px,#E8321E 10px 20px);transition:width .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 12px rgba(255,122,31,.7)}
 .fil-l{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-top:-4px}
 @media(prefers-reduced-motion:reduce){.dock,.view,.lwipe.go,.jp-box,.jp.on .jp-st i{animation:none!important;transition:none}}
@@ -188,6 +175,62 @@ body.modal .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 @media(min-width:900px){.banner em{flex-basis:auto;margin-right:6px}}
 .chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:30px}
 @media(min-width:760px){.chips{-webkit-mask-image:none;mask-image:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;margin:22px 0 26px;padding:28px;border-radius:28px;border:1px solid var(--line);background:
+ radial-gradient(120% 90% at 85% 10%,rgba(255,122,31,.16),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(255,245,236,.035) 0 1px,transparent 1px 22px),
+ repeating-linear-gradient(90deg,rgba(255,245,236,.035) 0 1px,transparent 1px 22px),#121114}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:22px 18px;gap:22px}}
+.layered{margin:0 0 14px;font-family:var(--font-display);font-weight:800;font-size:clamp(34px,5.2vw,62px);line-height:1.02;letter-spacing:-.02em}
+.layered span{display:block;background:repeating-linear-gradient(180deg,#FFF5EC 0 3px,#f1d9c4 3px 4px);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:layerIn .7s cubic-bezier(.6,0,.2,1) forwards}
+.layered span:nth-child(2){animation-delay:.18s}.layered span:nth-child(3){animation-delay:.36s}.layered span:nth-child(4){animation-delay:.54s;background:repeating-linear-gradient(180deg,#FF7A1F 0 3px,#E8321E 3px 4px);-webkit-background-clip:text;background-clip:text}
+@keyframes layerIn{to{clip-path:inset(0 0 0 0)}}
+.hero-txt>p{margin:0 0 18px;color:var(--muted);font-size:16px;max-width:52ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}.hero-cta .btn{width:auto;padding:13px 20px;text-decoration:none;display:inline-block}
+.facts{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px}.facts b{color:var(--ink)}
+.facts li{display:flex;gap:6px;align-items:center}.facts li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+.printer{background:#0d0c0e;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 30px 60px -30px rgba(255,122,31,.45)}
+.pr-head{display:flex;align-items:center;gap:8px;font-size:14px}.pr-head small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.pr-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.pr-bed{position:relative;margin:12px 0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#3a1c10,#141317 70%)}
+.pr-bed img{position:absolute;inset:6% 10%;width:80%;height:88%;object-fit:contain;clip-path:inset(var(--cut,100%) 0 0 0);transition:clip-path .25s linear}
+.pr-scan{position:absolute;left:8%;right:8%;height:3px;top:var(--y,94%);background:linear-gradient(90deg,transparent,#FF7A1F,transparent);box-shadow:0 0 14px #FF7A1F;transition:top .25s linear}
+.pr-name{display:flex;justify-content:space-between;gap:10px;font-size:16px}.pr-name span{color:var(--orange);font-weight:800}
+.pr-bar{height:6px;border-radius:6px;background:rgba(255,245,236,.08);margin:10px 0 6px;overflow:hidden}.pr-bar i{display:block;height:100%;width:var(--p,0%);background:var(--hot);transition:width .25s linear}
+.pr-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pr-go{margin-top:12px}
+@media(max-width:860px){.pr-bed{aspect-ratio:16/10}.hero-txt>p{font-size:15px}}
+.how{margin:46px 0 10px}.how h2{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);margin:0 0 16px}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}@media(max-width:760px){.how ol{grid-template-columns:1fr}}
+.how li{counter-increment:st;position:relative;padding:20px 20px 20px 72px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.how li::before{content:counter(st);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;color:#111;background:var(--hot)}
+.how li b{font-size:17px}.how li p{margin:4px 0 0;color:var(--muted)}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 130px;background:#0d0c0e}
+.foot-in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}@media(max-width:760px){.foot-in{grid-template-columns:1fr}}
+.foot-in>div:first-child{display:flex;gap:12px;align-items:flex-start}.foot p{margin:4px 0 0;color:var(--muted);font-size:14px}.foot a{color:var(--orange)}
+main.wrap{padding-bottom:20px}
+.vcount{margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){.layered span{animation:none;clip-path:none}.pr-dot{animation:none}}
+
+.nt{position:fixed;z-index:85;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 24px));border-radius:22px;padding:12px 14px 14px;background:rgba(28,27,31,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,245,236,.14);box-shadow:0 24px 60px -16px rgba(0,0,0,.85),0 0 0 1px rgba(255,122,31,.1);transform:translateY(calc(-100% - 30px));opacity:0;transition:transform .55s cubic-bezier(.25,1.4,.4,1),opacity .3s;overflow:hidden;touch-action:pan-y}
+.nt.on{transform:none;opacity:1}.nt[hidden]{display:none}
+@media(max-width:520px){.nt{left:12px;right:12px;width:auto}}
+.nt-top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.nt-top img{border-radius:6px;background:#000}.nt-top span{font-weight:700;color:var(--ink)}
+.nt-x{margin-left:auto;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,245,236,.08);color:var(--ink);display:grid;place-items:center}
+.nt-body{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
+.nt-txt{flex:1;min-width:0}.nt-txt h3{margin:0 0 3px;font-family:var(--font-display);font-size:18px;letter-spacing:-.01em}.nt-txt p{margin:0;font-size:14px;color:var(--muted);line-height:1.4}
+.nt-card{flex-shrink:0;width:104px;padding:10px 8px 8px;border-radius:14px;background:linear-gradient(135deg,#2a0e07,#17171C);border:1px solid rgba(255,122,31,.45);text-align:center}
+.nt-card small{display:block;margin-top:6px;font-size:10.5px;color:var(--muted)}
+.nt-st{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;justify-items:center}.nt-st i{width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(255,245,236,.3)}
+.nt.on .nt-st i{animation:jpFill .45s cubic-bezier(.3,1.6,.4,1) forwards}
+.nt-st i:nth-child(1){animation-delay:.5s!important}.nt-st i:nth-child(2){animation-delay:.62s!important}.nt-st i:nth-child(3){animation-delay:.74s!important}.nt-st i:nth-child(4){animation-delay:.86s!important}.nt-st i:nth-child(5){animation-delay:.98s!important}
+.nt-st i:nth-child(6){border-color:var(--orange);animation:ntGift 1.2s 1.3s ease-in-out infinite!important}
+@keyframes ntGift{50%{transform:scale(1.18);box-shadow:0 0 12px rgba(255,122,31,.8)}}
+.nt-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.nt-btns .btn{padding:11px;font-size:15px}
+.nt-time{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,245,236,.06)}.nt-time i{display:block;height:100%;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(1)}
+.nt.on .nt-time i{animation:ntT 14s linear forwards}.nt:hover .nt-time i{animation-play-state:paused}
+@keyframes ntT{to{transform:scaleX(0)}}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -279,11 +322,34 @@ body.modal .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 
 <main class="wrap">
 <section class="view" data-view="shop">
-  <div class="banner"><em>Printed in Richmond Hill by Liam</em><i>Free pickup</i><i>Ships in Canada in about 24 hours</i><i>Free shipping over $10</i></div>
+  <section class="hero">
+    <div class="hero-txt">
+      <h1 class="layered" aria-label="Printed layer by layer, right here in Richmond Hill"><span>Printed layer</span><span>by layer,</span><span>right here in</span><span>Richmond Hill</span></h1>
+      <p>Hi, I'm Liam. I design and 3D print fidget toys, flexi animals and desk organizers on my own printer, then you pick them up for free or I ship them anywhere in Canada.</p>
+      <div class="hero-cta"><a class="btn" href="#grid" id="heroShop">Shop all prints</a><a class="btn line" href="#how">How ordering works</a></div>
+      <ul class="facts"><li><b>Free pickup</b> in Richmond Hill</li><li><b>Ships in about 24 hours</b> across Canada</li><li><b>Free shipping</b> over $10</li></ul>
+    </div>
+    <div class="printer" aria-label="What the printer is making right now" id="printer">
+      <div class="pr-head"><span class="pr-dot"></span><b>On the printer now</b><small id="prTemp">210°C</small></div>
+      <div class="pr-bed"><img id="prImg" alt=""><div class="pr-scan" id="prScan"></div></div>
+      <div class="pr-name"><b id="prName">Dino Pen Holder</b><span id="prPrice">$16</span></div>
+      <div class="pr-bar"><i id="prBar"></i></div>
+      <div class="pr-meta"><span id="prLayer">Layer 0 of 240</span><span id="prLeft">about 3 h left</span></div>
+      <button class="btn line pr-go" id="prGo" type="button">See this print</button>
+    </div>
+  </section>
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>
 No prints match that. Try "vase", "flexi" or "pen".</p>
+  <section class="how" id="how">
+    <h2>How ordering works</h2>
+    <ol>
+      <li><b>Pick your prints</b><p>Add what you like to your cart. Every print comes out just like the photo.</p></li>
+      <li><b>Liam prints it</b><p>Your order is printed and checked by hand, usually within 24 hours.</p></li>
+      <li><b>Pick up or get it shipped</b><p>Free pickup in Richmond Hill, or shipping anywhere in Canada. Free over $10.</p></li>
+    </ol>
+  </section>
 </section>
 <section class="view" data-view="account" hidden>
   <div class="acc" id="accOut">
@@ -353,21 +419,28 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
 <div class="vcount" id="viewCount" hidden aria-live="polite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b> views</span></div>
 </main>
 
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><img src="assets/logo.webp" alt="" width="44" height="44"><p><b>Laser Lab</b><br>3D prints made by Liam in Richmond Hill, Ontario.</p></div>
+    <div><b>Questions?</b><p><a href="#contact">Send Liam a message</a><br>liam.li@hts.on.ca</p></div>
+    <div><b>Getting your order</b><p>Free pickup in Richmond Hill<br>Ships across Canada, free over $10</p></div>
+  </div>
+</footer>
 <nav class="dock" aria-label="Pages">
  <a href="#shop" id="tabShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span>Shop</span></a>
  <a href="#contact" id="tabContact2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>Contact</span></a>
  <a href="#account" id="tabAccA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="tabAcc">Sign in</span></a>
  <button type="button" id="dockCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.5"/></svg><span>Cart</span><b id="dockN" hidden>0</b></button>
 </nav>
-<div class="jp" id="joinPop" hidden role="dialog" aria-modal="true" aria-labelledby="jpH"><div class="jp-box">
-  <button class="jp-x" id="jpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="jp-st" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <h3 id="jpH">join the print club</h3>
-  <p>Make a free account to collect a stamp for every print you buy.</p>
-  <ul><li>6 stamps: <b>free Flexi animal</b></li><li><b>faster</b> checkout</li></ul>
-  <button class="btn" id="jpGo" type="button">Create a free account</button>
-  <button class="jp-in" id="jpIn" type="button">I already have an account</button>
-</div></div>
+<div class="nt" id="joinPop" hidden role="dialog" aria-labelledby="jpH">
+  <div class="nt-top"><img src="assets/logo.webp" alt="" width="22" height="22"><span>Laser Lab</span><small>now</small><button class="nt-x" id="jpX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="nt-body">
+    <div class="nt-txt"><h3 id="jpH">Join the Print Club</h3><p>Get a stamp for every print you buy. Collect 6 and your next Flexi animal is free.</p></div>
+    <div class="nt-card" aria-hidden="true"><div class="nt-st"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>your print card</small></div>
+  </div>
+  <div class="nt-btns"><button class="btn" id="jpGo" type="button">Join free</button><button class="btn line" id="jpIn" type="button">Sign in</button></div>
+  <div class="nt-time"><i></i></div>
+</div>
 <div class="lwipe" id="lwipe" aria-hidden="true"></div>
 <div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast"></div>
@@ -577,14 +650,28 @@ const ME={card:null};
 // laser wipe between tabs (FGN-style page wipe)
 let wiped=false;function wipe(){if(!wiped){wiped=true;return}const w=document.getElementById('lwipe');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
 $('#dockCart').onclick=()=>openCart();
-// first-visit join popup (after the splash), like FGN
+// first-visit "Join the Print Club" notification: shows over the store a few seconds after you arrive
 (function(){let seen=false;try{seen=localStorage.getItem('ll-join')==='1'}catch(e){}if(seen)return;
- const pop=$('#joinPop'),shut=()=>{pop.classList.remove('on');if($('#sheet').hidden)document.body.classList.remove('modal');setTimeout(()=>pop.hidden=true,300);try{localStorage.setItem('ll-join','1')}catch(e){}};
- const show=()=>{if(ME.card||location.hash==='#account')return;if(!$('#sheet').hidden||document.querySelector('.mpop')){setTimeout(show,2500);return}pop.hidden=false;document.body.classList.add('modal');requestAnimationFrame(()=>pop.classList.add('on'))};
- const wait=()=>{const sp=document.getElementById('splash');if(sp&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,900)};setTimeout(wait,600);
- $('#jpX').onclick=shut;pop.onclick=e=>{if(e.target===pop)shut()};
+ const nt=$('#joinPop');let timer;
+ const shut=(dir)=>{clearTimeout(timer);nt.style.transform=dir==='x'?'translateX(120%)':'';nt.classList.remove('on');setTimeout(()=>{nt.hidden=true;nt.style.transform=''},500);try{localStorage.setItem('ll-join','1')}catch(e){}};
+ const show=()=>{if(ME.card||location.hash==='#account')return;if(!$('#sheet').hidden||document.querySelector('.mpop')){setTimeout(show,2500);return}
+  nt.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>nt.classList.add('on')));timer=setTimeout(()=>{if(!nt.matches(':hover'))shut()},14000)};
+ const wait=()=>{const sp=document.getElementById('splash');if(sp&&sp.isConnected&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,2800)};setTimeout(wait,600);
+ $('#jpX').onclick=()=>shut();
+ let sx=null;nt.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX});nt.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60)shut('x');sx=null});
  $('#jpGo').onclick=()=>{shut();location.hash='#account';setTimeout(()=>window.llSetMode&&llSetMode('up'),80)};
  $('#jpIn').onclick=()=>{shut();location.hash='#account';setTimeout(()=>window.llSetMode&&llSetMode('in'),80)};})();
+
+// live "on the printer now" card
+(function(){const list=TOP3.concat(['snake','seal','twist-vase']).map(id=>P.find(p=>p.id===id)).filter(Boolean);let k=0,t0=performance.now(),dur=6500;
+ const set=()=>{const p=list[k%list.length];$('#prImg').src=img(p);$('#prName').textContent=p.n;$('#prPrice').textContent='$'+p.p;$('#prGo').onclick=()=>openProduct(p.id)};set();
+ const L=240,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function tick(now){if(document.hidden||$('[data-view=shop]').hidden){t0=now-((now-t0)%dur);requestAnimationFrame(tick);return}
+  let f=reduce?1:Math.min(1,(now-t0)/dur);if(f>=1&&!reduce&&now-t0>dur+1600){k++;set();t0=now;f=0}
+  const pr=$('#printer');pr.style.setProperty('--p',(f*100).toFixed(1)+'%');$('#prImg').style.setProperty('--cut',((1-f)*100).toFixed(1)+'%');$('#prScan').style.setProperty('--y',(6+(1-f)*88).toFixed(1)+'%');$('#prScan').style.opacity=f>=1?0:1;
+  $('#prBar').style.setProperty('--p',(f*100).toFixed(1)+'%');$('#prLayer').textContent=f>=1?'Done! Ready for pickup':'Layer '+Math.round(f*L)+' of '+L;$('#prLeft').textContent=f>=1?'':'about '+Math.max(1,Math.ceil((1-f)*3))+' h left';
+  $('#prTemp').textContent=(208+Math.round(Math.sin(now/700)*2))+'°C';requestAnimationFrame(tick)})(performance.now());
+ $('#heroShop').onclick=e=>{e.preventDefault();$('#count').scrollIntoView({behavior:'smooth',block:'start'})};})();
 // tabs: shop / contact (like the FGN template)
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact2').setAttribute('aria-current',v==='contact'?'page':'false');$('#tabShop').setAttribute('aria-current',v==='shop'?'page':'false');$('#tabAccA').setAttribute('aria-current',v==='account'?'page':'false');wipe();scrollTo({top:0,behavior:'smooth'})}
 const route=()=>showView(location.hash==='#contact'?'contact':location.hash==='#account'?'account':'shop');addEventListener('hashchange',route);route();
