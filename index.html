@@ -119,6 +119,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
 .rule p{margin:0;color:var(--muted);font-size:15px}
 @media(max-width:760px){.contact{grid-template-columns:1fr}}
 .cartbtn[aria-current=page]{border-color:var(--orange);color:var(--orange)}
+
+.qty button.dim{opacity:.3}
+.mpop{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}.mpop.on{opacity:1}
+.mpop-c{background:var(--card);border:1px solid rgba(255,122,31,.5);border-radius:22px;padding:24px;max-width:380px;width:100%;text-align:center;transform:scale(.85) translateY(20px);transition:transform .35s cubic-bezier(.3,1.5,.4,1)}.mpop.on .mpop-c{transform:none}
+.mpop-c h3{margin:6px 0 8px;font-size:22px}.mpop-c p{margin:0 0 10px;color:var(--muted)}.mpop-c b{color:var(--orange)}
+.mpop-e{font-size:44px;animation:bob 1.6s ease-in-out infinite}
+.mpop-b{display:grid;gap:8px;margin-top:14px}
+
+.cf{display:grid;gap:10px}.cf textarea,.cf input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font:inherit}
+.cf textarea:focus,.cf input:focus{outline:0;border-color:var(--orange)}
+.cfDone{background:rgba(34,197,94,.12);border:1.5px solid #22c55e;border-radius:14px;padding:16px;animation:cardIn .4s backwards}.cfDone b{color:#22c55e;font-size:20px}.cfDone p{margin:4px 0 0}
+.tabs{display:flex;gap:6px;padding:8px 0 0}.tabs a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);transition:all .2s}
+.tabs a[aria-current=page]{background:linear-gradient(90deg,#E8321E,#FF7A1F);border-color:transparent;color:#fff}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -203,9 +216,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
   <div class="top">
     <a class="brand" href="./" aria-label="Laser Lab shop"><img src="assets/logo.webp" alt=""><b>LASER <i>LAB</i></b></a>
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search prints, like vase or dino" aria-label="Search products"></label>
-    <a class="cartbtn" id="tabContact" href="#contact" style="text-decoration:none">Contact</a>
     <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart <b id="cartN" hidden>0</b></button>
   </div>
+  <nav class="tabs" aria-label="Pages"><a href="#shop" id="tabShop">Shop</a><a href="#contact" id="tabContact2">Contact</a></nav>
   <div class="chips" id="chips" role="group" aria-label="Categories"></div>
 </div></header>
 
@@ -222,14 +235,22 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
     <div class="ig">
       <h2>contact</h2>
       <div class="handle" id="cMail">liam.li@hts.on.ca</div>
-      <p>Questions, custom prints or help with an order: tap what it's about and we'll open an email for you.</p>
+      <p>Questions, custom prints, bulk orders or help with an order: tap what it's about and send Liam a message.</p>
       <div class="mc" id="mcTopic" role="group" aria-label="What is it about?">
         <button type="button" data-v="Custom print request">Custom print</button>
         <button type="button" data-v="Question about my order">My order</button>
         <button type="button" data-v="Shipping or pickup">Shipping or pickup</button>
+        <button type="button" data-v="Bulk order">Bulk order</button>
         <button type="button" data-v="Something else">Something else</button>
       </div>
-      <div class="row2"><a class="btn" id="mcGo" href="mailto:liam.li@hts.on.ca">Email Laser Lab</a><button class="btn line" id="goShop" type="button">Back to the shop</button></div>
+      <div class="cf" id="cf">
+        <textarea id="cfMsg" rows="3" placeholder="Pick a topic above, then add details (optional)"></textarea>
+        <input id="cfName" autocomplete="name" placeholder="Your name">
+        <input id="cfMail" type="email" autocomplete="email" placeholder="Your email, so Liam can reply">
+        <p class="err" id="cfErr"></p>
+        <div class="row2"><button class="btn" id="mcGo" type="button">Send to Laser Lab</button><button class="btn line" id="goShop" type="button">Back to the shop</button></div>
+      </div>
+      <div class="cfDone" id="cfDone" hidden><b>Sent! ✓</b><p>Liam will reply to your email soon.</p></div>
       <button class="copy" id="mcCopy" type="button">copy liam.li@hts.on.ca</button>
       <div class="iggrid" id="iggrid" aria-label="Some of our prints"></div>
     </div>
@@ -330,13 +351,24 @@ function openProduct(id){
   const s=$('#sheet'),main=s.querySelector('.main');
   s.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{main.src=t.src;s.querySelectorAll('.thumbs img').forEach(x=>x.setAttribute('aria-current',x===t))});
   if(house)s.querySelectorAll('#qWho button').forEach(b=>b.onclick=()=>{who=b.textContent;s.querySelectorAll('#qWho button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  s.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(Math.max(1,left(p)),q+ +b.dataset.d));$('#qn').textContent=q;$('#add').textContent='Add to cart · $'+p.p*q});
+  const qb=s.querySelectorAll('.qty button'),qUpd=()=>{const max=left(p);qb[0].classList.toggle('dim',q<=1);qb[1].classList.toggle('dim',q>=max);$('#qn').textContent=q;$('#add').textContent='Add to cart · $'+p.p*q};
+  qb.forEach(b=>b.onclick=()=>{const d=+b.dataset.d,max=left(p);if(d>0&&q>=max){moreThanStock(p,max);return}q=Math.max(1,Math.min(Math.max(1,max),q+d));qUpd()});if(qb.length)qUpd();
   const wl=$('#wl');if(wl)wl.onsubmit=async e=>{e.preventDefault();const n=$('#wlName').value.trim(),m=$('#wlEmail').value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(m)){$('#wlErr').textContent='Add your name and a real email.';return}
     const b=wl.querySelector('button');b.disabled=true;b.textContent='Sending...';
     try{const r=await fetch('https://formsubmit.co/ajax/'+WAITLIST_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Laser Lab waiting list: '+p.n,Product:p.n,Name:n,email:m,_template:'table',_captcha:'false'})});if(!r.ok)throw 0;
       wl.innerHTML='<h4 style="margin:0">You\'re on the list!</h4><p class="note" style="margin:6px 0 0">We\'ll email '+esc(m)+' when '+esc(p.n)+' is back.</p>'}catch(err){$('#wlErr').textContent="Couldn't send. Try again in a moment.";b.disabled=false;b.textContent='Notify me'}};
-  const add=$('#add');if(add)add.onclick=()=>{if(left(p)<q){toast(left(p)?'Only '+left(p)+' more in stock':'You have all of them in your cart');return}const ex=cart.find(x=>x.id===p.id&&(x.who||'')===who);if(ex)ex.q+=q;else cart.push({id:p.id,q,who});save();close();toast('Added to cart')};
+  const add=$('#add');if(add)add.onclick=()=>{if(left(p)<q){moreThanStock(p,left(p));return}const ex=cart.find(x=>x.id===p.id&&(x.who||'')===who);if(ex)ex.q+=q;else cart.push({id:p.id,q,who});save();close();toast('Added to cart')};
 }
+
+function moreThanStock(p,max){const pop=document.createElement('div');pop.className='mpop';const inC=inCart(p.id);
+ pop.innerHTML=`<div class="mpop-c" role="alertdialog" aria-modal="true" aria-labelledby="mpT"><div class="mpop-e" aria-hidden="true">🚀</div><h3 id="mpT">Wow, thanks for wanting more!</h3>
+ <p>${max>0?`We only have <b>${max}</b> more ${esc(p.n)} ready right now${inC?` (you already have ${inC} in your cart)`:''}.`:`You already have every ${esc(p.n)} we have in your cart.`}</p>
+ <p>Want a bigger or bulk order? Liam can print more for you. Just ask!</p>
+ <div class="mpop-b"><button class="btn" id="mpBulk">Ask for a bulk order</button><button class="btn line" id="mpOk">OK</button></div></div>`;
+ document.body.appendChild(pop);requestAnimationFrame(()=>pop.classList.add('on'));
+ const shut=()=>{pop.classList.remove('on');setTimeout(()=>pop.remove(),250)};pop.onclick=e=>{if(e.target===pop)shut()};pop.querySelector('#mpOk').onclick=shut;
+ pop.querySelector('#mpBulk').onclick=()=>{shut();close();bulkFor=p.n;location.hash='#contact';setTimeout(()=>{const b=document.querySelector('#mcTopic [data-v="Bulk order"]');if(b)b.click()},60)}}
+let bulkFor='';
 let ppLoad;
 function loadPP(){return ppLoad||(ppLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&currency=CAD&intent=capture&components=buttons&disable-funding=paylater,venmo';s.onload=()=>window.paypal&&window.paypal.Buttons?ok():no();s.onerror=no;document.head.appendChild(s)}))}
 const total=()=>cart.reduce((a,it)=>a+P.find(p=>p.id===it.id).p*it.q,0);
@@ -396,17 +428,27 @@ function done(sent,paid){
 }
 
 // tabs: shop / contact (like the FGN template)
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact').setAttribute('aria-current',v==='contact'?'page':'false');scrollTo({top:0,behavior:'smooth'})}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact2').setAttribute('aria-current',v==='contact'?'page':'false');$('#tabShop').setAttribute('aria-current',v==='shop'?'page':'false');scrollTo({top:0,behavior:'smooth'})}
 const route=()=>showView(location.hash==='#contact'?'contact':'shop');addEventListener('hashchange',route);route();
 $('#goShop').onclick=()=>{history.pushState('',document.title,location.pathname);showView('shop')};
 $('.brand').addEventListener('click',e=>{if(location.hash==='#contact'){e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')}});
 $('#q').addEventListener('focus',()=>{if(location.hash==='#contact'){history.pushState('',document.title,location.pathname);showView('shop')}});
 $('#iggrid').innerHTML=['dino-holder','bunny','spiral','snake','twist-vase','seal','organizer','otter','gem-cup'].map(id=>{const p=P.find(x=>x.id===id);return `<button type="button" data-id="${id}" aria-label="${esc(p.n)}"><img src="${img(p)}" alt="" loading="lazy"></button>`}).join('');
+$('#tabShop').onclick=e=>{e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')};
 $('#iggrid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openProduct(b.dataset.id)};
-// contact: multiple choice -> prefilled email
-(function(){let topic='';const mc=$('#mcTopic'),go=$('#mcGo');
- const upd=()=>{go.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Laser Lab: '+(topic||'Question'))+'&body='+encodeURIComponent(topic==='Custom print request'?'Hi Liam, I would like a custom print of: \n\nColour: \nHow many: ':topic==='Question about my order'?'Hi Liam, my order name is: \n\nMy question: ':topic==='Shipping or pickup'?'Hi Liam, my question about shipping or pickup: ':'Hi Liam, ')};upd();
- mc.onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.v;[...mc.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};
+// contact: pick a topic, send through FormSubmit (works on every phone, no email app needed)
+(function(){let topic='';const mc=$('#mcTopic');
+ const tmpl={'Custom print request':'I would like a custom print of: ','Question about my order':'My order name is: \nMy question: ','Shipping or pickup':'My question about shipping or pickup: ','Bulk order':()=>'Bulk order of: '+(bulkFor||'')+'\nHow many: \nColour: \nWhen I need it by: ','Something else':''};
+ mc.onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.v;[...mc.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const m=$('#cfMsg');if(!m.value.trim()||m.dataset.auto==='1'){const t=tmpl[topic];m.value=typeof t==='function'?t():t;m.dataset.auto='1'}m.focus()};
+ $('#cfMsg').oninput=e=>e.target.dataset.auto='0';
+ $('#mcGo').onclick=async()=>{const m=$('#cfMail').value.trim(),msg=$('#cfMsg').value.trim(),nm=$('#cfName').value.trim();
+  if(!topic){$('#cfErr').textContent='Pick what it is about first.';return}
+  if(!nm){$('#cfErr').textContent='Add your name.';return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){$('#cfErr').textContent='Add your email so Liam can reply.';return}
+  $('#cfErr').textContent='';const b=$('#mcGo');b.disabled=true;b.textContent='Sending...';
+  try{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Laser Lab: '+topic+' from '+nm,Name:nm,Topic:topic,email:m,Message:msg||'-',_template:'table',_captcha:'false'})});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.success==='false')throw 0;
+   $('#cf').hidden=true;$('#cfDone').hidden=false}
+  catch(e){$('#cfErr').innerHTML='Could not send right now. Email <b class="sel">'+ORDER_EMAIL+'</b> instead.';b.disabled=false;b.textContent='Send to Laser Lab'}};
  $('#mcCopy').onclick=()=>{navigator.clipboard?.writeText(ORDER_EMAIL).then(()=>toast('Email copied'),()=>toast(ORDER_EMAIL))};})();
 const $$=s=>[...document.querySelectorAll(s)];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Splash */
