@@ -29,7 +29,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:0 12px;scrollbar-width:none}
 .chips button{flex-shrink:0;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
-.banner{margin:18px 0 6px;padding:16px 20px;border-radius:16px;background:linear-gradient(100deg,#2a0e07,#17171C);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-weight:700}
+.banner{margin:18px 0 6px;padding:16px 20px;border-radius:16px;background:linear-gradient(100deg,#2a0e07,#17171C);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
 .banner span{color:var(--orange)}
 .count{color:var(--muted);font-size:14px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding-bottom:40px}
@@ -180,6 +180,14 @@ main.wrap{padding-bottom:110px}
 .fil{height:8px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden}.fil i{display:block;height:100%;width:var(--f,0%);background:repeating-linear-gradient(90deg,#FF7A1F 0 10px,#E8321E 10px 20px);transition:width .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 0 12px rgba(255,122,31,.7)}
 .fil-l{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-top:-4px}
 @media(prefers-reduced-motion:reduce){.dock,.view,.lwipe.go,.jp-box,.jp.on .jp-st i{animation:none!important;transition:none}}
+
+body.modal .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.dock{transition:transform .35s cubic-bezier(.3,1.2,.4,1),opacity .25s}
+.banner em{font-style:normal;font-size:17px;flex-basis:100%}
+.banner i{font-style:normal;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,122,31,.45);background:rgba(255,122,31,.1);color:#ffd9bd}
+@media(min-width:900px){.banner em{flex-basis:auto;margin-right:6px}}
+.chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:30px}
+@media(min-width:760px){.chips{-webkit-mask-image:none;mask-image:none}}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -189,8 +197,8 @@ main.wrap{padding-bottom:110px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
 .field{display:flex;flex-direction:column;gap:5px}.cpy{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}.sel{user-select:all}.field textarea,.field input{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--ink);font:inherit}
 .err{color:#ff8a7a;font-size:14px;min-height:1em;margin:0}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:#111;font-weight:800;padding:12px 18px;border-radius:999px;z-index:60;transition:transform .3s}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,180px);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.4,1),opacity .2s!important;background:var(--ink);color:#111;font-weight:800;padding:12px 18px;border-radius:999px;z-index:60;transition:transform .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
 @media (max-width:720px){
   .top{flex-wrap:wrap}.search{order:3;flex-basis:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -271,7 +279,7 @@ main.wrap{padding-bottom:110px}
 
 <main class="wrap">
 <section class="view" data-view="shop">
-  <div class="banner">Printed in Richmond Hill by Liam <span>·</span> Free pickup <span>·</span> Ships in Canada in about 24 hours <span>·</span> Free shipping over $10</div>
+  <div class="banner"><em>Printed in Richmond Hill by Liam</em><i>Free pickup</i><i>Ships in Canada in about 24 hours</i><i>Free shipping over $10</i></div>
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>
@@ -427,10 +435,10 @@ function render(){
 $('#q').addEventListener('input',render);
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openProduct(c.dataset.id)});
 
-function close(){$('#sheet').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
+function close(){document.body.classList.remove('modal');$('#sheet').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function openSheet(html,cls=''){$('#sheet').innerHTML=`<div class="panel ${cls}" role="dialog" aria-modal="true">${html}</div>`;$('#sheet').hidden=false;document.body.style.overflow='hidden'}
+function openSheet(html,cls=''){document.body.classList.add('modal');$('#sheet').innerHTML=`<div class="panel ${cls}" role="dialog" aria-modal="true">${html}</div>`;$('#sheet').hidden=false;document.body.style.overflow='hidden'}
 
 const WHO=['Me','A family member','A gift','A friend','Not sure yet'];
 function openProduct(id){
@@ -483,8 +491,9 @@ function openCart(){
   <b>How do you want it?</b>
   <div class="seg" id="segHow"><button type="button" data-v="pickup" aria-pressed="${how==='pickup'}">Pickup<small>Free · Richmond Hill · ready in about ${READY_HOURS} hours</small></button><button type="button" data-v="ship" aria-pressed="${how==='ship'}">Ship in Canada<small>${total()>=FREE_SHIP?'Free shipping':'$'+SHIP_FEE+' · free over $'+FREE_SHIP} · ships in about 24 hours</small></button></div>
   ${how==='ship'&&need>0?`<p class="note" style="margin:0">Add $${need} more for free shipping.</p>`:''}
-  <b>How do you want to pay?</b>
-  <div class="seg" id="segPay"><button type="button" data-v="online" aria-pressed="${pay==='online'}" ${PAYPAL_CLIENT_ID?'':'disabled'}>Pay online<small>${PAYPAL_CLIENT_ID?'PayPal or card':'Coming soon'}</small></button><button type="button" data-v="later" aria-pressed="${pay==='later'}" ${how==='ship'&&PAYPAL_CLIENT_ID?'disabled':''}>${how==='ship'?'Pay by email':'Pay at pickup'}<small>${how==='ship'?(PAYPAL_CLIENT_ID?'Pickup orders only':"We'll email you how to pay"):'Cash when you pick up'}</small></button></div>
+  ${PAYPAL_CLIENT_ID?'':`<div class="qbox" style="padding:10px 14px"><b>${how==='ship'?"We'll email you how to pay":'Pay when you pick it up'}</b></div>`}
+  ${PAYPAL_CLIENT_ID?`<b>How do you want to pay?</b>`:''}
+  <div class="seg" id="segPay" ${PAYPAL_CLIENT_ID?'':'hidden'}><button type="button" data-v="online" aria-pressed="${pay==='online'}" ${PAYPAL_CLIENT_ID?'':'disabled'}>Pay online<small>${PAYPAL_CLIENT_ID?'PayPal or card':'Coming soon'}</small></button><button type="button" data-v="later" aria-pressed="${pay==='later'}" ${how==='ship'&&PAYPAL_CLIENT_ID?'disabled':''}>${how==='ship'?'Pay by email':'Pay at pickup'}<small>${how==='ship'?(PAYPAL_CLIENT_ID?'Pickup orders only':"We'll email you how to pay"):'Cash when you pick up'}</small></button></div>
   <div class="tot"><span>Subtotal</span><span>$${total()}</span></div>${how==='ship'?`<div class="tot" style="font-size:14px"><span>Shipping</span><span>${sc?'$'+sc:'Free'}</span></div>`:''}<div class="tot"><span>Total</span><span>$${grand()} CAD</span></div>
   <label class="field"><b>Your name</b><input id="cName" autocomplete="name"></label>
   <label class="field"><b>Parent's email</b><input id="cEmail" type="email" autocomplete="email"></label>
@@ -570,8 +579,8 @@ let wiped=false;function wipe(){if(!wiped){wiped=true;return}const w=document.ge
 $('#dockCart').onclick=()=>openCart();
 // first-visit join popup (after the splash), like FGN
 (function(){let seen=false;try{seen=localStorage.getItem('ll-join')==='1'}catch(e){}if(seen)return;
- const pop=$('#joinPop'),shut=()=>{pop.classList.remove('on');setTimeout(()=>pop.hidden=true,300);try{localStorage.setItem('ll-join','1')}catch(e){}};
- const show=()=>{if(ME.card||location.hash==='#account')return;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add('on'))};
+ const pop=$('#joinPop'),shut=()=>{pop.classList.remove('on');if($('#sheet').hidden)document.body.classList.remove('modal');setTimeout(()=>pop.hidden=true,300);try{localStorage.setItem('ll-join','1')}catch(e){}};
+ const show=()=>{if(ME.card||location.hash==='#account')return;if(!$('#sheet').hidden||document.querySelector('.mpop')){setTimeout(show,2500);return}pop.hidden=false;document.body.classList.add('modal');requestAnimationFrame(()=>pop.classList.add('on'))};
  const wait=()=>{const sp=document.getElementById('splash');if(sp&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,900)};setTimeout(wait,600);
  $('#jpX').onclick=shut;pop.onclick=e=>{if(e.target===pop)shut()};
  $('#jpGo').onclick=()=>{shut();location.hash='#account';setTimeout(()=>window.llSetMode&&llSetMode('up'),80)};
@@ -581,7 +590,7 @@ function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.da
 const route=()=>showView(location.hash==='#contact'?'contact':location.hash==='#account'?'account':'shop');addEventListener('hashchange',route);route();
 $('#goShop').onclick=()=>{history.pushState('',document.title,location.pathname);showView('shop')};
 $('.brand').addEventListener('click',e=>{if(location.hash==='#contact'){e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')}});
-$('#q').addEventListener('focus',()=>{if(location.hash==='#contact'){history.pushState('',document.title,location.pathname);showView('shop')}});
+const toShop=()=>{if(location.hash==='#contact'||location.hash==='#account'){history.pushState('',document.title,location.pathname);showView('shop')}};$('#q').addEventListener('focus',toShop);$('#q').addEventListener('input',toShop);
 $('#iggrid').innerHTML=['dino-holder','bunny','spiral','snake','twist-vase','seal','organizer','otter','gem-cup'].map(id=>{const p=P.find(x=>x.id===id);return `<button type="button" data-id="${id}" aria-label="${esc(p.n)}"><img src="${img(p)}" alt="" loading="lazy"></button>`}).join('');
 $('#tabShop').onclick=e=>{e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')};
 $('#iggrid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openProduct(b.dataset.id)};
