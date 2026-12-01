@@ -238,6 +238,27 @@ main.wrap{padding-bottom:20px}
 @media(prefers-reduced-motion:reduce){.jp-box,.jp-spools i{transition:none;animation:none!important;transform:none;opacity:1}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:12px}
 .card:focus-visible{outline-offset:2px}
+
+.podium{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:14px;padding:26px 16px 0;margin-bottom:10px;border-radius:26px;background:radial-gradient(70% 80% at 50% 100%,rgba(255,122,31,.22),transparent 70%),linear-gradient(180deg,#141317,#0d0c0e);border:1px solid var(--line);overflow:hidden}
+.pod{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:inherit;animation:podIn .8s cubic-bezier(.3,1.4,.4,1) backwards;animation-delay:var(--d)}
+@keyframes podIn{from{opacity:0;transform:translateY(60px)}}
+.pod-img{width:100%;max-width:270px;aspect-ratio:1;display:block;position:relative}.p1 .pod-img{max-width:330px}
+.pod-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6));transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.pod:hover .pod-img img{transform:translateY(-8px) scale(1.04) rotate(-2deg)}
+.p1 .pod-img img{animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -6px}}
+.pod-name{display:flex;flex-direction:column;align-items:center;margin:6px 0 10px;text-align:center;gap:2px}.pod-name b{font-size:15px;line-height:1.2}.pod-name em{font-style:normal;color:var(--orange);font-weight:800}
+.p1 .pod-name b{font-size:18px}
+.pod-step{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px 14px 0 0;color:#111;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -14px 24px rgba(0,0,0,.18)}
+.pod-step i{font-style:normal;font-family:var(--font-display);font-weight:800;font-size:44px;line-height:1}
+.pod-step small{font-size:12px;font-weight:800;opacity:.75}
+.p1 .pod-step{height:150px;background:linear-gradient(180deg,#ffd34d,#ff9a1f)}
+.p2 .pod-step{height:110px;background:linear-gradient(180deg,#f1f1f5,#a9aab8)}
+.p3 .pod-step{height:84px;background:linear-gradient(180deg,#ffc79a,#c8743a)}
+.p1 .pod-step i{font-size:60px}
+.p1 .pod-img::after{content:"";position:absolute;left:50%;top:2%;width:46%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,211,77,.35),transparent 70%);z-index:-1}
+@media(max-width:560px){.podium{gap:6px;padding:18px 8px 0}.pod-name b{font-size:12.5px}.p1 .pod-name b{font-size:14px}.pod-name em{font-size:13px}.p1 .pod-step{height:112px}.p2 .pod-step{height:82px}.p3 .pod-step{height:62px}.pod-step i{font-size:30px}.p1 .pod-step i{font-size:42px}.pod-step small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pod,.p1 .pod-img img{animation:none}}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -510,11 +531,13 @@ function render(){
   const q=$('#q').value.trim().toLowerCase();
   const rk=p=>{const i=TOP3.indexOf(p.id);return i<0?99:i};
   const list=P.filter(p=>(cat==='all'||p.c===cat)&&(!q||(p.n+' '+p.d+' '+p.k+' '+p.c).toLowerCase().includes(q))).sort((a,b)=>rk(a)-rk(b));
-  $('#grid').innerHTML=list.map((p,i)=>`<button class="card${rk(p)<3?' hot':''}" data-id="${p.id}" style="--i:${i}">${rk(p)<3?`<span class="rank r${rk(p)+1}" aria-label="Top ${rk(p)+1}"><i>#</i>${rk(p)+1}</span>`:''}<div class="ph"><img src="${img(p)}" alt="${esc(p.n)}" loading="lazy"></div><div class="info"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="pr"><b>$${p.p}</b>${stockTag(p)}</div></div></button>`).join('');
+  const podium=cat==='all'&&!q;const rest=podium?list.filter(p=>rk(p)>2):list;
+  const pod=podium?`<div class="podium" aria-label="Top 3 prints">${[1,0,2].map(r=>{const p=P.find(x=>x.id===TOP3[r]);return `<button class="pod p${r+1}" data-id="${p.id}" style="--d:${[.25,0,.4][r]}s"><span class="pod-img"><img src="${img(p)}" alt="${esc(p.n)}"></span><span class="pod-name"><b>${esc(p.n)}</b><em>$${p.p}</em></span><span class="pod-step"><i>${r+1}</i><small>${['Top pick','Runner-up','Third place'][r]}</small></span></button>`}).join('')}</div>`:'';
+  $('#grid').innerHTML=pod+rest.map((p,i)=>`<button class="card${rk(p)<3?' hot':''}" data-id="${p.id}" style="--i:${i}">${rk(p)<3?`<span class="rank r${rk(p)+1}" aria-label="Top ${rk(p)+1}"><i>#</i>${rk(p)+1}</span>`:''}<div class="ph"><img src="${img(p)}" alt="${esc(p.n)}" loading="lazy"></div><div class="info"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="pr"><b>$${p.p}</b>${stockTag(p)}</div></div></button>`).join('');
   $('#count').textContent=list.length+' print'+(list.length===1?'':'s');$('#empty').hidden=!!list.length;
 }
 $('#q').addEventListener('input',render);
-$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openProduct(c.dataset.id)});
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card,.pod');if(c)openProduct(c.dataset.id)});
 
 function close(){document.body.classList.remove('modal');$('#sheet').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('.x'))close()});
