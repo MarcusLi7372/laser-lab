@@ -81,6 +81,22 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
 .btn.line{background:none;border:1.5px solid var(--line)}
 .x{position:absolute;z-index:5;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px}
 .note{font-size:13px;color:var(--muted)}
+
+.top3{margin:14px 0 4px}.top3 h2{font-size:20px;margin:0 0 10px}
+.t3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.t3 button{position:relative;display:flex;gap:10px;align-items:center;text-align:left;background:linear-gradient(120deg,rgba(255,122,31,.18),var(--card));border:1px solid var(--line);border-radius:14px;padding:10px}
+.t3 img{width:64px;height:64px;object-fit:contain;flex-shrink:0}.t3 b{display:block;font-size:14px;line-height:1.2}.t3 small{color:var(--muted)}
+.t3 .rk{position:absolute;top:-8px;left:-6px;background:var(--orange);color:#111;font-weight:900;font-size:13px;border-radius:999px;padding:2px 9px}
+@media(max-width:700px){.t3{grid-template-columns:1fr}}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:40px 0 20px;scroll-margin-top:90px}@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.cbox h2{margin:0;font-size:30px}
+.handle{font-weight:800;font-size:20px;color:var(--orange);margin:6px 0 8px;word-break:break-all}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mc button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-weight:700;text-align:left}
+.mc button[aria-pressed=true]{border-color:var(--orange);background:rgba(255,122,31,.15)}
+.row2{display:flex;gap:10px}.row2 .btn{text-align:center;text-decoration:none}
+.rules{display:grid;gap:12px}.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.rule b{color:var(--orange)}.rule p{margin:4px 0 0;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:700;text-align:left}.seg button small{display:block;color:var(--muted);font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--orange);background:rgba(255,122,31,.15)}.seg button:disabled{opacity:.4}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -165,17 +181,39 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
   <div class="top">
     <a class="brand" href="./" aria-label="Laser Lab shop"><img src="assets/logo.webp" alt=""><b>LASER <i>LAB</i></b></a>
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search prints, like vase or dino" aria-label="Search products"></label>
+    <a class="cartbtn" href="#contact" style="text-decoration:none">Contact</a>
     <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart <b id="cartN" hidden>0</b></button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Categories"></div>
 </div></header>
 
 <main class="wrap">
-  <div class="banner">Printed in Richmond Hill by Liam <span>·</span> Free pickup</div>
+  <div class="banner">Printed in Richmond Hill by Liam <span>·</span> Free pickup <span>·</span> Ships in Canada in about 24 hours <span>·</span> Free shipping over $10</div>
+  <section class="top3" id="top3"><h2>Top 3 right now</h2><div class="t3" id="t3"></div></section>
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>
 No prints match that. Try "vase", "flexi" or "pen".</p>
+
+<section class="contact" id="contact">
+  <div class="cbox">
+    <h2>contact</h2>
+    <div class="handle sel" id="cMail">liam.li@hts.on.ca</div>
+    <p>Pick what it's about and we'll open an email for you, already filled in.</p>
+    <div class="mc" id="mcTopic" role="group" aria-label="What is it about?">
+      <button type="button" data-v="Custom print request">Custom print request</button>
+      <button type="button" data-v="Question about my order">Question about my order</button>
+      <button type="button" data-v="Shipping or pickup">Shipping or pickup</button>
+      <button type="button" data-v="Something else">Something else</button>
+    </div>
+    <div class="row2"><a class="btn" id="mcGo" href="mailto:liam.li@hts.on.ca">Email Laser Lab</a><button class="btn line" id="mcCopy" type="button">Copy email</button></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>ships in about 24 hours</b><p>Every print is made by Liam. Orders ship anywhere in Canada.</p></div>
+    <div class="rule"><b>free shipping over $10</b><p>Orders under $10 ship for $5. Pickup is always free.</p></div>
+    <div class="rule"><b>pickup in Richmond Hill</b><p>Choose pickup at checkout and you'll see the address after you order.</p></div>
+  </div>
+</section>
 <div class="vcount" id="viewCount" hidden aria-live="polite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b> views</span></div>
 </main>
 
@@ -186,7 +224,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
 /* Products: names, prices and descriptions set for Liam. Photos are in img/<id>-<n>.webp */
 const P=[
  {id:'organizer',n:'Desk Organizer',p:18,c:'desk',imgs:3,d:'Big desk organizer with 8 sections and 2 round pen slots. Holds pencils, pens, rulers and scissors.',k:'pen holder pencil storage school'},
- {id:'dino-holder',n:'Dino Pen Holder',p:16,c:'desk',imgs:4,d:'A happy dinosaur that holds your pens and pencils in its mouth. Spikes down its back and tail.',k:'dinosaur trex pencil cup'},
+ {id:'dino-holder',n:'Dino Pen Holder',p:16,c:'desk',imgs:5,d:'A happy dinosaur that holds your pens and pencils in its mouth. Spikes down its back and tail.',k:'dinosaur trex pencil cup'},
  {id:'pencil-cup',n:'Round Pencil Cup',p:6,c:'desk',imgs:1,d:'Simple, tall round cup for pens and pencils.',k:'pen holder cylinder'},
  {id:'gem-cup',n:'Gem Cup',p:10,c:'desk',imgs:2,d:'Cup with cool folded gem-shaped sides. Use it for pens, makeup brushes or as a small vase.',k:'faceted geometric vase pencil'},
  {id:'twist-vase',n:'Twist Vase',p:12,c:'decor',imgs:3,d:'Tall vase with smooth spiral ridges that twist all the way up. Great for dried flowers.',k:'spiral flower'},
@@ -196,13 +234,14 @@ const P=[
  {id:'ghost',n:'Ghost Buddy',p:7,c:'decor',imgs:1,d:'Little square ghost with a surprised face. Cute desk decoration.',k:'halloween spooky'},
  {id:'pyramid',n:'Pixel Pyramid',p:8,c:'decor',imgs:2,d:'Pyramid made of tiny stepped blocks that look like pixels. Cool desk art.',k:'geometric sculpture'},
  {id:'spiral',n:'Pop-Up Spiral',p:8,c:'fidget',imgs:3,d:'Pull the stick and the rings pop up into a cone, push it down and it goes flat again. Very satisfying.',k:'fidget toy cone'},
- {id:'slinky-cat',n:'Slinky Cat',p:7,c:'fidget',imgs:3,d:'Stretchy cat with a springy body that bends and stretches like a slinky.',k:'stretchy spring kitty fidget'},
+ {id:'slinky-cat',n:'Slinky Cat',p:7,c:'fidget',imgs:2,d:'Stretchy cat with a springy body that bends and stretches like a slinky.',k:'stretchy spring kitty fidget'},
  {id:'flexi-cat',n:'Flexi Cat',p:5,c:'flexi',imgs:1,d:'Bendy cat with moving joints. Wiggle it into any pose.',k:'articulated kitty'},
  {id:'shark',n:'Flexi Shark',p:5,c:'flexi',imgs:1,d:'Bendy shark with moving body parts that swish side to side.',k:'articulated fish'},
  {id:'ray',n:'Flexi Stingray',p:5,c:'flexi',imgs:1,d:'Bendy stingray with flapping wings and a wiggly tail.',k:'articulated manta'},
- {id:'bunny',n:'Flexi Bunny',p:5,c:'flexi',imgs:1,d:'Cute bendy bunny with moving joints.',k:'articulated rabbit'},
- {id:'otter',n:'Flexi Otter',p:6,c:'flexi',imgs:1,d:'Bendy otter that floats on its back, with a long jointed tail.',k:'articulated'},
- {id:'mini-dino',n:'Mini Dino',p:2,c:'flexi',imgs:3,d:'Tiny dinosaur with spikes down its back. Collect a whole herd.',k:'dinosaur small figure'},
+ {id:'seal',n:'Flexi Seal',p:4,c:'flexi',imgs:1,d:'Cute bendy seal with big eyes and moving joints.',k:'articulated sea animal'},
+ {id:'bunny',n:'Flexi Bunny',p:4,c:'flexi',imgs:1,d:'Bendy bunny with tall ears and a wiggly jointed body.',k:'articulated rabbit easter'},
+ {id:'otter',n:'Flexi Otter',p:4,c:'flexi',imgs:1,d:'Bendy otter that floats on its back, with a long jointed tail.',k:'articulated'},
+ {id:'mini-dino',n:'Mini Dino',p:1,c:'flexi',imgs:3,d:'Tiny dinosaur with spikes down its back. Collect a whole herd.',k:'dinosaur small figure'},
  {id:'snake',n:'Flexi Snake',p:8,c:'flexi',imgs:2,d:'Long bendy snake wearing a little yellow hat. Curl it up or stretch it out.',k:'worm flexi hat articulated'}
 ];
 const CATS=[['all','All'],['desk','Desk'],['decor','Decor'],['fidget','Fidgets'],['flexi','Flexi animals']];
@@ -213,9 +252,14 @@ const img=(p,i=1)=>`shop/img/${p.id}-${i}c.webp`;
 const HOUSE=p=>p.c==='desk'||p.c==='decor';
 /* How many of each print Liam has ready. Change a number here when stock changes; 0 shows "Sold out" and the waiting list.
    PLACEHOLDER: every product is set to 3 until Liam sends his real counts. */
-const STOCK={organizer:3,'dino-holder':3,'pencil-cup':3,'gem-cup':3,'twist-vase':3,'wave-vase':3,reindeer:3,moose:3,ghost:3,pyramid:3,spiral:3,'slinky-cat':3,'flexi-cat':3,shark:3,ray:3,bunny:3,otter:3,'mini-dino':3,snake:3};
-const WAITLIST_EMAIL='marcus2020li10@gmail.com',ORDER_EMAIL=WAITLIST_EMAIL;
-const PICKUP='23 Solar Street, Richmond Hill, ON',READY_HOURS=2;
+const STOCK={organizer:3,'dino-holder':3,'pencil-cup':3,'gem-cup':3,'twist-vase':3,'wave-vase':3,reindeer:3,moose:3,ghost:3,pyramid:3,spiral:3,'slinky-cat':3,'flexi-cat':3,shark:3,ray:3,seal:3,bunny:3,otter:3,'mini-dino':3,snake:3};
+const WAITLIST_EMAIL='liam.li@hts.on.ca',ORDER_EMAIL=WAITLIST_EMAIL;
+const PICKUP='23 Solar Street, Richmond Hill, ON',READY_HOURS=24;
+/* Shipping in Canada: free at FREE_SHIP or more, otherwise SHIP_FEE. CHANGE SHIP_FEE if Liam wants a different price. */
+const FREE_SHIP=10,SHIP_FEE=5;
+/* Paste the PayPal Client ID from Liam's family's PayPal Business account here to turn on online payment. Empty = online payment shows as coming soon. */
+const PAYPAL_CLIENT_ID='';
+const TOP3=['dino-holder','bunny','spiral'];
 const readyAt=()=>new Date(Date.now()+READY_HOURS*36e5).toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const inCart=id=>cart.filter(x=>x.id===id).reduce((a,b)=>a+b.q,0);
 const left=p=>Math.max(0,(STOCK[p.id]??0)-inCart(p.id));
@@ -235,6 +279,8 @@ function render(){
   $('#count').textContent=list.length+' print'+(list.length===1?'':'s');$('#empty').hidden=!!list.length;
 }
 $('#q').addEventListener('input',render);
+$('#t3').innerHTML=TOP3.map((id,i)=>{const p=P.find(x=>x.id===id);return `<button data-id="${p.id}"><span class="rk">#${i+1}</span><img src="${img(p)}" alt=""><span><b>${esc(p.n)}</b><small>$${p.p}</small></span></button>`}).join('');
+$('#t3').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)openProduct(c.dataset.id)});
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openProduct(c.dataset.id)});
 
 function close(){$('#sheet').hidden=true;$('#sheet').innerHTML='';document.body.style.overflow=''}
@@ -264,35 +310,68 @@ function openProduct(id){
       wl.innerHTML='<h4 style="margin:0">You\'re on the list!</h4><p class="note" style="margin:6px 0 0">We\'ll email '+esc(m)+' when '+esc(p.n)+' is back.</p>'}catch(err){$('#wlErr').textContent="Couldn't send. Try again in a moment.";b.disabled=false;b.textContent='Notify me'}};
   const add=$('#add');if(add)add.onclick=()=>{if(left(p)<q){toast(left(p)?'Only '+left(p)+' more in stock':'You have all of them in your cart');return}const ex=cart.find(x=>x.id===p.id&&(x.who||'')===who);if(ex)ex.q+=q;else cart.push({id:p.id,q,who});save();close();toast('Added to cart')};
 }
+let ppLoad;
+function loadPP(){return ppLoad||(ppLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&currency=CAD&intent=capture&components=buttons&disable-funding=paylater,venmo';s.onload=()=>window.paypal&&window.paypal.Buttons?ok():no();s.onerror=no;document.head.appendChild(s)}))}
 const total=()=>cart.reduce((a,it)=>a+P.find(p=>p.id===it.id).p*it.q,0);
-
+let how='pickup',pay='online';
+const shipCost=()=>how==='ship'&&total()<FREE_SHIP?SHIP_FEE:0;
+const grand=()=>total()+shipCost();
+const PROV=['ON','QC','BC','AB','MB','SK','NS','NB','NL','PE','YT','NT','NU'];
 function openCart(){
   if(!cart.length){openSheet(`<div class="det"><button class="x" aria-label="Close" style="position:static;align-self:flex-end;background:var(--card2)">✕</button><h2>Your cart is empty</h2><p>Tap a print to add it.</p></div>`,'cart');return}
+  if(!PAYPAL_CLIENT_ID)pay='later';else if(how==='ship')pay='online';
+  const keep={};document.querySelectorAll('#sheet input,#sheet select,#sheet textarea').forEach(el=>{if(el.id)keep[el.id]=el.value});
   const rows=cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="row"><img src="${img(p)}" alt=""><div><b>${esc(p.n)}</b><br><small>${it.who?'For: '+esc(it.who)+' · ':''}${it.q} × $${p.p}</small></div><span>$${p.p*it.q}</span><button data-rm="${i}">Remove</button></div>`}).join('');
+  const sc=shipCost(),need=FREE_SHIP-total();
   openSheet(`<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" aria-label="Close" style="position:static;background:var(--card2)">✕</button></div>
-  <div>${rows}</div><div class="tot"><span>Total</span><span>$${total()} CAD</span></div>
-  <div class="qbox" style="margin:4px 0"><b>No payment online</b><p class="note" style="margin:4px 0 0">Send your order and it'll be ready for pickup in Richmond Hill in about 2 hours. You'll see the pickup address after you send it. You pay when you pick it up.</p></div>
+  <div>${rows}</div>
+  <b>How do you want it?</b>
+  <div class="seg" id="segHow"><button type="button" data-v="pickup" aria-pressed="${how==='pickup'}">Pickup<small>Free · Richmond Hill · ready in about ${READY_HOURS} hours</small></button><button type="button" data-v="ship" aria-pressed="${how==='ship'}">Ship in Canada<small>${total()>=FREE_SHIP?'Free shipping':'$'+SHIP_FEE+' · free over $'+FREE_SHIP} · ships in about 24 hours</small></button></div>
+  ${how==='ship'&&need>0?`<p class="note" style="margin:0">Add $${need} more for free shipping.</p>`:''}
+  <b>How do you want to pay?</b>
+  <div class="seg" id="segPay"><button type="button" data-v="online" aria-pressed="${pay==='online'}" ${PAYPAL_CLIENT_ID?'':'disabled'}>Pay online<small>${PAYPAL_CLIENT_ID?'PayPal or card':'Coming soon'}</small></button><button type="button" data-v="later" aria-pressed="${pay==='later'}" ${how==='ship'&&PAYPAL_CLIENT_ID?'disabled':''}>${how==='ship'?'Pay by email':'Pay at pickup'}<small>${how==='ship'?(PAYPAL_CLIENT_ID?'Pickup orders only':"We'll email you how to pay"):'Cash when you pick up'}</small></button></div>
+  <div class="tot"><span>Subtotal</span><span>$${total()}</span></div>${how==='ship'?`<div class="tot" style="font-size:14px"><span>Shipping</span><span>${sc?'$'+sc:'Free'}</span></div>`:''}<div class="tot"><span>Total</span><span>$${grand()} CAD</span></div>
   <label class="field"><b>Your name</b><input id="cName" autocomplete="name"></label>
   <label class="field"><b>Parent's email</b><input id="cEmail" type="email" autocomplete="email"></label>
-  <label class="field"><b>Message (optional)</b><textarea id="cMsg" rows="2" maxlength="400" placeholder="Questions, colours, when you can pick up..."></textarea></label>
-  <p class="err" id="cErr"></p><button class="btn" id="cSend">Send order request · $${total()}</button>
-  <p class="note" style="text-align:center">Or email us your order: <b class="sel">${ORDER_EMAIL}</b> <button class="cpy" id="cCopy" type="button">Copy</button></p></div>`,'cart');
+  ${how==='ship'?`<label class="field"><b>Street address</b><input id="cAddr" autocomplete="street-address"></label>
+  <div style="display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:8px"><label class="field"><b>City</b><input id="cCity" autocomplete="address-level2"></label><label class="field"><b>Province</b><select id="cProv" style="background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px">${PROV.map(x=>`<option>${x}</option>`).join('')}</select></label><label class="field"><b>Postal code</b><input id="cPost" autocomplete="postal-code"></label></div>`:''}
+  <label class="field"><b>Note (optional)</b><textarea id="cMsg" rows="2"></textarea></label>
+  <p class="err" id="cErr"></p>
+  ${pay==='online'?`<div id="pp"></div><p class="note" id="ppNote">Loading checkout...</p>`:`<button class="btn" id="cSend">${how==='ship'?'Send order · $'+grand():'Send order · pay $'+grand()+' at pickup'}</button>`}
+  <p class="note" style="text-align:center">Questions? <b class="sel">${ORDER_EMAIL}</b> <button class="cpy" id="cCopy" type="button">Copy</button></p></div>`,'cart');
+  Object.entries(keep).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});
   $('#sheet').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();openCart()});
-  const ok=()=>{const n=$('#cName').value.trim(),m=$('#cEmail').value.trim();const bad=!n?'Add your name.':!/^\S+@\S+\.\S+$/.test(m)?'Add a real email so we can set up pickup.':'';$('#cErr').textContent=bad;return !bad};
+  $('#segHow').onclick=e=>{const b=e.target.closest('button');if(b){how=b.dataset.v;openCart()}};
+  $('#segPay').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pay=b.dataset.v;openCart()}};
   $('#cCopy').onclick=()=>{navigator.clipboard?.writeText(ORDER_EMAIL).then(()=>toast('Email copied'),()=>toast(ORDER_EMAIL))};
-  $('#cSend').onclick=async()=>{if(!ok())return;const b=$('#cSend');b.disabled=true;b.textContent='Sending...';
-    const lines=cart.map(it=>{const p=P.find(x=>x.id===it.id);return it.q+' x '+p.n+(it.who?' (for '+it.who+')':'')+' = $'+p.p*it.q}).join('\n');
-    const d={_subject:'Laser Lab order: '+$('#cName').value.trim()+' ($'+total()+')',Name:$('#cName').value.trim(),email:$('#cEmail').value.trim(),Order:lines,Total:'$'+total()+' CAD',Message:$('#cMsg').value.trim()||'-','Ready at':readyAt(),_template:'table',_captcha:'false'};
-    d._autoresponse='Hi '+d.Name+', thanks for your Laser Lab order!\n\n'+lines+'\nTotal: '+d.Total+'\n\nYour order will be ready for pickup in about '+READY_HOURS+' hours (around '+d['Ready at']+').\nPickup: '+PICKUP+'\nYou pay at pickup.\n\nReply to this email if you have any questions.\n- Laser Lab';
-    try{const ac=new AbortController();setTimeout(()=>ac.abort(),12000);const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.success==='false')throw 0;done(true)}
-    catch(e){location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent('Name: '+d.Name+'\nEmail: '+d.email+'\n\n'+lines+'\nTotal: '+d.Total+'\n\n'+(d.Message==='-'?'':d.Message));done(false)}};
+  const v=id=>($('#'+id)?.value||'').trim();
+  const ok=()=>{let bad=!v('cName')?'Add your name.':!/^\S+@\S+\.\S+$/.test(v('cEmail'))?'Add a real email so we can reach you.':'';
+    if(!bad&&how==='ship'&&(!v('cAddr')||!v('cCity')||!/^[A-Za-z]\d[A-Za-z] ?\d[A-Za-z]\d$/.test(v('cPost'))))bad='Add your full address and a real postal code.';$('#cErr').textContent=bad;return !bad};
+  const lines=()=>cart.map(it=>{const p=P.find(x=>x.id===it.id);return it.q+' x '+p.n+(it.who?' (for '+it.who+')':'')+' = $'+p.p*it.q}).join('\n');
+  const send=async paid=>{const L=lines(),addr=how==='ship'?v('cAddr')+', '+v('cCity')+', '+v('cProv')+' '+v('cPost').toUpperCase():'Pickup';
+    const d={_subject:'Laser Lab order: '+v('cName')+' ($'+grand()+(paid?', PAID':how==='ship'?', NOT PAID, ship':', pay at pickup')+')',Name:v('cName'),email:v('cEmail'),Order:L,Shipping:how==='ship'?(shipCost()?'$'+shipCost():'Free'):'Pickup',Total:'$'+grand()+' CAD',Payment:paid?'Paid online (PayPal)':how==='ship'?'Not paid yet: email them how to pay':'Pay at pickup',Delivery:addr,Message:v('cMsg')||'-',_template:'table',_captcha:'false'};
+    d._autoresponse='Hi '+d.Name+', thanks for your Laser Lab order!\n\n'+L+'\nTotal: '+d.Total+' ('+d.Payment+')\n\n'+(how==='ship'?'Your order ships in about 24 hours to:\n'+addr:'Your order will be ready for pickup in about '+READY_HOURS+' hours (around '+readyAt()+').\nPickup: '+PICKUP)+'\n\nReply to this email if you have any questions.\n- Laser Lab';
+    try{const ac=new AbortController();setTimeout(()=>ac.abort(),12000);const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.success==='false')throw 0;return true}
+    catch(e){if(!paid)location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent('Name: '+d.Name+'\nEmail: '+d.email+'\n\n'+L+'\nTotal: '+d.Total+'\n'+addr);return false}};
+  if(pay==='online'){loadPP().then(()=>{$('#ppNote').textContent='Pay with PayPal or a card.';window.paypal.Buttons({style:{layout:'vertical',shape:'rect',color:'gold',label:'pay',height:48},
+    onClick:(d,a)=>ok()?a.resolve():a.reject(),
+    createOrder:(d,a)=>a.order.create({purchase_units:[{description:cart.map(it=>{const p=P.find(x=>x.id===it.id);return it.q+'x '+p.n}).join('; ').slice(0,127),amount:{currency_code:'CAD',value:grand().toFixed(2)}}]}),
+    onApprove:(d,a)=>a.order.capture().then(async()=>{await send(true);done(true,true)}),
+    onError:()=>{$('#cErr').textContent="Payment didn't go through. Try again."}}).render('#pp')})
+    .catch(()=>{$('#ppNote').textContent='Online checkout could not load. Choose pickup and pay at pickup, or try again later.'})}
+  else $('#cSend').onclick=async()=>{if(!ok())return;const b=$('#cSend');b.disabled=true;b.textContent='Sending...';const sent=await send(false);done(sent,false)};
 }
-function done(paid){
-  const items=cart.map(it=>{const p=P.find(x=>x.id===it.id);return `${it.q} × ${p.n}${it.who?' (for '+esc(it.who)+')':''}`}).join('<br>');const t=total();
+function done(sent,paid){
+  const items=cart.map(it=>{const p=P.find(x=>x.id===it.id);return `${it.q} × ${p.n}${it.who?' (for '+esc(it.who)+')':''}`}).join('<br>');const t=grand(),ship=how==='ship';
   cart=[];save();
-  openSheet(`<div class="det"><h2>${paid?'Order sent! Thank you':'Almost done'}</h2>${paid?'':'<p>Your email app opened with your order filled in. Press <b>Send</b> to finish.</p>'}<p>${items}</p><div class="tot"><span>Total</span><span>$${t} CAD</span></div>
-  <div class="qbox"><b>Ready in about ${READY_HOURS} hours</b><p style="margin:4px 0 0">Around <b>${readyAt()}</b></p><p style="margin:8px 0 0">Pick up at <b>${PICKUP}</b></p><p class="note" style="margin:6px 0 0">You pay at pickup.${paid?' We also emailed you these details.':''}</p></div><button class="btn" onclick="document.getElementById('sheet').click()">Keep shopping</button></div>`,'cart');
+  openSheet(`<div class="det"><h2>${paid?'Paid! Thank you':sent?'Order sent! Thank you':'Almost done'}</h2>${sent||paid?'':'<p>Your email app opened with your order filled in. Press <b>Send</b> to finish.</p>'}<p>${items}</p><div class="tot"><span>Total</span><span>$${t} CAD</span></div>
+  <div class="qbox">${ship?`<b>Ships in about 24 hours</b><p class="note" style="margin:6px 0 0">${paid?'Already paid. ':"We'll email you how to pay. "}We'll email you when it's on the way.</p>`:`<b>Ready in about ${READY_HOURS} hours</b><p style="margin:4px 0 0">Around <b>${readyAt()}</b></p><p style="margin:8px 0 0">Pick up at <b>${PICKUP}</b></p><p class="note" style="margin:6px 0 0">${paid?'Already paid.':'You pay at pickup.'}</p>`}</div><button class="btn" onclick="document.getElementById('sheet').click()">Keep shopping</button></div>`,'cart');
 }
+// contact: multiple choice -> prefilled email
+(function(){let topic='';const mc=$('#mcTopic'),go=$('#mcGo');
+ const upd=()=>{go.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Laser Lab: '+(topic||'Question'))+'&body='+encodeURIComponent(topic==='Custom print request'?'Hi Liam, I would like a custom print of: \n\nColour: \nHow many: ':topic==='Question about my order'?'Hi Liam, my order name is: \n\nMy question: ':topic==='Shipping or pickup'?'Hi Liam, my question about shipping or pickup: ':'Hi Liam, ')};upd();
+ mc.onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.v;[...mc.children].forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};
+ $('#mcCopy').onclick=()=>{navigator.clipboard?.writeText(ORDER_EMAIL).then(()=>toast('Email copied'),()=>toast(ORDER_EMAIL))};})();
 const $$=s=>[...document.querySelectorAll(s)];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Splash */
 (function splash(){
