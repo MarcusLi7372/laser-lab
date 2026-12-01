@@ -271,6 +271,12 @@ body.modal .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 .accbtn:hover{transform:translateY(-1px);border-color:var(--orange)}
 .accbtn[aria-current=page]{background:var(--hot);border-color:transparent;color:#fff}.accbtn[aria-current=page] svg{background:rgba(255,255,255,.25)}
 @media(max-width:700px){.accbtn{margin-left:auto;padding:7px 12px 7px 7px;font-size:13px}}
+
+.cartpage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;padding:24px 0 30px;align-items:start}@media(max-width:860px){.cartpage{grid-template-columns:1fr}}
+.cp-main{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px)}
+.cp-main .det{display:grid;gap:14px;padding:0}.cp-main h2{font-family:var(--font-display);font-size:clamp(28px,4vw,40px);margin:0}
+.cp-side{display:grid;gap:12px;position:sticky;top:130px}@media(max-width:860px){.cp-side{position:static}}
+.dock a[aria-current=page]#dockCart{color:#fff}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -424,6 +430,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
     </div>
   </div>
 </section>
+<section class="view" data-view="cart" hidden><div id="cartView"></div></section>
 <section class="view" data-view="contact" hidden>
   <div class="contact">
     <div class="ig">
@@ -470,7 +477,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
 <nav class="dock" aria-label="Pages"><span class="dock-ind" aria-hidden="true"></span>
  <a href="#shop" id="tabShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span>Shop</span></a>
  <a href="#contact" id="tabContact2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>Contact</span></a>
- <button type="button" id="dockCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.5"/></svg><span>Cart</span><b id="dockN" hidden>0</b></button>
+ <a href="#cart" id="dockCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.5"/></svg><span>Cart</span><b id="dockN" hidden>0</b></a>
 </nav>
 <div class="jp" id="joinPop" hidden role="dialog" aria-modal="true" aria-labelledby="jpH"><div class="jp-box">
   <button class="jp-x" id="jpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -596,13 +603,14 @@ let how='pickup',pay='online';
 const shipCost=()=>how==='ship'&&total()<FREE_SHIP?SHIP_FEE:0;
 const grand=()=>total()+shipCost();
 const PROV=['ON','QC','BC','AB','MB','SK','NS','NB','NL','PE','YT','NT','NU'];
+function cartPage(html){const v=$('#cartView');v.innerHTML=`<div class="cartpage"><div class="cp-main">${html}</div><aside class="cp-side"><div class="rule"><b>free pickup</b><p>Richmond Hill. You'll see the address after you order.</p></div><div class="rule"><b>ships in about 24 hours</b><p>Anywhere in Canada. Free shipping over $${FREE_SHIP}.</p></div><div class="rule"><b>print card</b><p>${ME.card?'Card '+ME.card.code+' gets a stamp for this order.':'Sign in to collect a stamp for every print.'}</p></div></aside></div>`}
 function openCart(){
-  if(!cart.length){openSheet(`<div class="det"><button class="x" aria-label="Close" style="position:static;align-self:flex-end;background:var(--card2)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Your cart is empty</h2><p>Tap a print to add it.</p></div>`,'cart');return}
+  if(!cart.length){cartPage(`<div class="det"><button class="x" aria-label="Close" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Your cart is empty</h2><p>Tap any print in the shop to add it here.</p><a class="btn" href="#shop" onclick="event.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')" style="text-align:center;text-decoration:none;margin-top:6px">Browse the shop</a></div>`,'cart');return}
   if(!PAYPAL_CLIENT_ID)pay='later';else if(how==='ship')pay='online';
-  const keep={};document.querySelectorAll('#sheet input,#sheet select,#sheet textarea').forEach(el=>{if(el.id)keep[el.id]=el.value});
+  const keep={};document.querySelectorAll('#cartView input,#cartView select,#cartView textarea').forEach(el=>{if(el.id)keep[el.id]=el.value});
   const rows=cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="row"><img src="${img(p)}" alt=""><div><b>${esc(p.n)}</b><br><small>${it.who?'For: '+esc(it.who)+' · ':''}${it.q} × $${p.p}</small></div><span>$${p.p*it.q}</span><button data-rm="${i}">Remove</button></div>`}).join('');
   const sc=shipCost(),need=FREE_SHIP-total();
-  openSheet(`<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" aria-label="Close" style="position:static;background:var(--card2)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  cartPage(`<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" aria-label="Close" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div>${rows}</div>
   <b>How do you want it?</b>
   <div class="seg" id="segHow"><button type="button" data-v="pickup" aria-pressed="${how==='pickup'}">Pickup<small>Free · Richmond Hill · ready in about ${READY_HOURS} hours</small></button><button type="button" data-v="ship" aria-pressed="${how==='ship'}">Ship in Canada<small>${total()>=FREE_SHIP?'Free shipping':'$'+SHIP_FEE+' · free over $'+FREE_SHIP} · ships in about 24 hours</small></button></div>
@@ -621,7 +629,7 @@ function openCart(){
   <p class="note" style="text-align:center">Questions? <b class="sel">${ORDER_EMAIL}</b> <button class="cpy" id="cCopy" type="button">Copy</button></p></div>`,'cart');
   Object.entries(keep).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});
   if(ME.card){if(!$('#cName').value)$('#cName').value=ME.card.name||'';if(!$('#cEmail').value)$('#cEmail').value=ME.card.email||''}
-  $('#sheet').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();openCart()});
+  $('#cartView').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();openCart()});
   $('#segHow').onclick=e=>{const b=e.target.closest('button');if(b){how=b.dataset.v;openCart()}};
   $('#segPay').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pay=b.dataset.v;openCart()}};
   $('#cCopy').onclick=()=>{navigator.clipboard?.writeText(ORDER_EMAIL).then(()=>toast('Email copied'),()=>toast(ORDER_EMAIL))};
@@ -642,11 +650,11 @@ function openCart(){
     .catch(()=>{$('#ppNote').textContent='Online checkout could not load. Choose pickup and pay at pickup, or try again later.'})}
   else $('#cSend').onclick=async()=>{if(!ok())return;const b=$('#cSend');b.disabled=true;b.textContent='Sending...';const sent=await send(false);done(sent,false)};
 }
-function done(sent,paid){
+function done(sent,paid){scrollTo({top:0,behavior:'smooth'});
   const items=cart.map(it=>{const p=P.find(x=>x.id===it.id);return `${it.q} × ${p.n}${it.who?' (for '+esc(it.who)+')':''}`}).join('<br>');const t=grand(),ship=how==='ship';
   cart=[];save();
-  openSheet(`<div class="det"><h2>${paid?'Paid! Thank you':sent?'Order sent! Thank you':'Almost done'}</h2>${sent||paid?'':'<p>Your email app opened with your order filled in. Press <b>Send</b> to finish.</p>'}<p>${items}</p><div class="tot"><span>Total</span><span>$${t} CAD</span></div>
-  <div class="qbox">${ship?`<b>Ships in about 24 hours</b><p class="note" style="margin:6px 0 0">${paid?'Already paid. ':"We'll email you how to pay. "}We'll email you when it's on the way.</p>`:`<b>Ready in about ${READY_HOURS} hours</b><p style="margin:4px 0 0">Around <b>${readyAt()}</b></p><p style="margin:8px 0 0">Pick up at <b>${PICKUP}</b></p><p class="note" style="margin:6px 0 0">${paid?'Already paid.':'You pay at pickup.'}</p>`}</div><button class="btn" onclick="document.getElementById('sheet').click()">Keep shopping</button></div>`,'cart');
+  cartPage(`<div class="det"><h2>${paid?'Paid! Thank you':sent?'Order sent! Thank you':'Almost done'}</h2>${sent||paid?'':'<p>Your email app opened with your order filled in. Press <b>Send</b> to finish.</p>'}<p>${items}</p><div class="tot"><span>Total</span><span>$${t} CAD</span></div>
+  <div class="qbox">${ship?`<b>Ships in about 24 hours</b><p class="note" style="margin:6px 0 0">${paid?'Already paid. ':"We'll email you how to pay. "}We'll email you when it's on the way.</p>`:`<b>Ready in about ${READY_HOURS} hours</b><p style="margin:4px 0 0">Around <b>${readyAt()}</b></p><p style="margin:8px 0 0">Pick up at <b>${PICKUP}</b></p><p class="note" style="margin:6px 0 0">${paid?'Already paid.':'You pay at pickup.'}</p>`}</div><a class="btn" href="#shop" onclick="event.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')" style="text-align:center;text-decoration:none">Keep shopping</a></div>`,'cart');
 }
 
 
@@ -693,7 +701,7 @@ const ME={card:null};
 
 // laser wipe between tabs (FGN-style page wipe)
 let wiped=false;function wipe(){if(!wiped){wiped=true;return}const w=document.getElementById('lwipe');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
-$('#dockCart').onclick=()=>openCart();
+
 // first-visit "join the print club" popup (like FGN's join the nail club), shown over the store a few seconds after arriving
 (function(){let seen=false;try{const t=+localStorage.getItem('ll-club')||0;seen=Date.now()-t<3*864e5}catch(e){}if(seen)return;
  const pop=$('#joinPop');
@@ -718,12 +726,12 @@ $('#dockCart').onclick=()=>openCart();
 // tabs: shop / contact (like the FGN template)
 function moveInd(){const a=document.querySelector('.dock a[aria-current=page]'),ind=document.querySelector('.dock-ind');if(!ind)return;if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'}
 addEventListener('resize',moveInd);
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact2').setAttribute('aria-current',v==='contact'?'page':'false');$('#tabShop').setAttribute('aria-current',v==='shop'?'page':'false');$('#tabAccA').setAttribute('aria-current',v==='account'?'page':'false');wipe();requestAnimationFrame(moveInd);scrollTo({top:0,behavior:'smooth'})}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact2').setAttribute('aria-current',v==='contact'?'page':'false');$('#tabShop').setAttribute('aria-current',v==='shop'?'page':'false');$('#tabAccA').setAttribute('aria-current',v==='account'?'page':'false');$('#dockCart').setAttribute('aria-current',v==='cart'?'page':'false');if(v==='cart')openCart();wipe();requestAnimationFrame(moveInd);scrollTo({top:0,behavior:'smooth'})}
 if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState('',document.title,location.pathname+location.search);scrollTo(0,0);
-const route=()=>showView(location.hash==='#contact'?'contact':location.hash==='#account'?'account':'shop');addEventListener('hashchange',route);route();
+const route=()=>showView(location.hash==='#contact'?'contact':location.hash==='#account'?'account':location.hash==='#cart'?'cart':'shop');addEventListener('hashchange',route);route();
 $('#goShop').onclick=()=>{history.pushState('',document.title,location.pathname);showView('shop')};
 $('.brand').addEventListener('click',e=>{if(location.hash==='#contact'){e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')}});
-const toShop=()=>{if(location.hash==='#contact'||location.hash==='#account'){history.pushState('',document.title,location.pathname);showView('shop')}};$('#q').addEventListener('focus',toShop);$('#q').addEventListener('input',toShop);
+const toShop=()=>{if(location.hash&&location.hash!=='#shop'){history.pushState('',document.title,location.pathname);showView('shop')}};$('#q').addEventListener('focus',toShop);$('#q').addEventListener('input',toShop);
 $('#iggrid').innerHTML=['dino-holder','bunny','spiral','snake','twist-vase','seal','organizer','otter','gem-cup'].map(id=>{const p=P.find(x=>x.id===id);return `<button type="button" data-id="${id}" aria-label="${esc(p.n)}"><img src="${img(p)}" alt="" loading="lazy"></button>`}).join('');
 $('#tabShop').onclick=e=>{e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')};
 $('#iggrid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openProduct(b.dataset.id)};
@@ -782,7 +790,7 @@ const $$=s=>[...document.querySelectorAll(s)];const reduce=matchMedia('(prefers-
   sp.addEventListener('click',leave);sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')leave()});
   setTimeout(leave,reduce?900:HEAT+PRINT+1700);
 })();
-$('#cartBtn').onclick=openCart;
+$('#cartBtn').onclick=()=>location.hash='#cart';
 save();render();
 if(location.hash==='#cart')openCart();
 </script>
