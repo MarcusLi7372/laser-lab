@@ -213,24 +213,28 @@ main.wrap{padding-bottom:20px}
 .vcount{margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.layered span{animation:none;clip-path:none}.pr-dot{animation:none}}
 
-.nt{position:fixed;z-index:85;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 24px));border-radius:22px;padding:12px 14px 14px;background:rgba(28,27,31,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,245,236,.14);box-shadow:0 24px 60px -16px rgba(0,0,0,.85),0 0 0 1px rgba(255,122,31,.1);transform:translateY(calc(-100% - 30px));opacity:0;transition:transform .55s cubic-bezier(.25,1.4,.4,1),opacity .3s;overflow:hidden;touch-action:pan-y}
-.nt.on{transform:none;opacity:1}.nt[hidden]{display:none}
-@media(max-width:520px){.nt{left:12px;right:12px;width:auto}}
-.nt-top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.nt-top img{border-radius:6px;background:#000}.nt-top span{font-weight:700;color:var(--ink)}
-.nt-x{margin-left:auto;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,245,236,.08);color:var(--ink);display:grid;place-items:center}
-.nt-body{display:flex;gap:12px;align-items:center;margin:10px 0 12px}
-.nt-txt{flex:1;min-width:0}.nt-txt h3{margin:0 0 3px;font-family:var(--font-display);font-size:18px;letter-spacing:-.01em}.nt-txt p{margin:0;font-size:14px;color:var(--muted);line-height:1.4}
-.nt-card{flex-shrink:0;width:104px;padding:10px 8px 8px;border-radius:14px;background:linear-gradient(135deg,#2a0e07,#17171C);border:1px solid rgba(255,122,31,.45);text-align:center}
-.nt-card small{display:block;margin-top:6px;font-size:10.5px;color:var(--muted)}
-.nt-st{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;justify-items:center}.nt-st i{width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(255,245,236,.3)}
-.nt.on .nt-st i{animation:jpFill .45s cubic-bezier(.3,1.6,.4,1) forwards}
-.nt-st i:nth-child(1){animation-delay:.5s!important}.nt-st i:nth-child(2){animation-delay:.62s!important}.nt-st i:nth-child(3){animation-delay:.74s!important}.nt-st i:nth-child(4){animation-delay:.86s!important}.nt-st i:nth-child(5){animation-delay:.98s!important}
-.nt-st i:nth-child(6){border-color:var(--orange);animation:ntGift 1.2s 1.3s ease-in-out infinite!important}
-@keyframes ntGift{50%{transform:scale(1.18);box-shadow:0 0 12px rgba(255,122,31,.8)}}
-.nt-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}.nt-btns .btn{padding:11px;font-size:15px}
-.nt-time{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,245,236,.06)}.nt-time i{display:block;height:100%;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(1)}
-.nt.on .nt-time i{animation:ntT 14s linear forwards}.nt:hover .nt-time i{animation-play-state:paused}
-@keyframes ntT{to{transform:scaleX(0)}}
+
+.jp{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;background:rgba(6,5,7,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .3s}
+.jp.on{opacity:1}.jp[hidden]{display:none}
+.jp-box{position:relative;width:min(400px,100%);border-radius:30px;padding:30px 26px 22px;text-align:center;display:grid;gap:14px;justify-items:center;
+ background:repeating-linear-gradient(90deg,#1d1a1d 0 16px,#232026 16px 32px);border:1.5px solid rgba(255,122,31,.5);
+ box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 60px -20px rgba(255,122,31,.45);transform:scale(.9) translateY(26px);transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.jp.on .jp-box{transform:none}
+.jp-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#111;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.jp-spools{display:flex;gap:6px;align-items:flex-end;height:52px}
+.jp-spools i{display:block;width:40px;height:40px;transform:translateY(-30px) rotate(-90deg);opacity:0}
+.jp-spools i:nth-child(3){width:50px;height:50px}.jp-spools i:nth-child(2),.jp-spools i:nth-child(4){width:44px;height:44px}
+.jp-spools svg{width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.jp.on .jp-spools i{animation:spIn .7s cubic-bezier(.3,1.5,.4,1) forwards}
+.jp-spools i:nth-child(1){animation-delay:.15s!important}.jp-spools i:nth-child(2){animation-delay:.22s!important}.jp-spools i:nth-child(3){animation-delay:.29s!important}.jp-spools i:nth-child(4){animation-delay:.36s!important}.jp-spools i:nth-child(5){animation-delay:.43s!important}
+@keyframes spIn{to{transform:none;opacity:1}}
+.jp-box h3{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(30px,8vw,38px);line-height:1;letter-spacing:-.02em;color:var(--orange);text-shadow:0 0 24px rgba(255,122,31,.35)}
+.jp-box p{margin:0;font-size:16px;color:var(--ink);max-width:30ch;line-height:1.5}
+.jp-box ul{list-style:none;margin:2px 0 4px;padding:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.jp-box li{background:#0d0c0e;border:1.5px dashed var(--orange);border-radius:999px;padding:7px 14px;font-size:14px}
+.jp-box .btn{width:auto;padding:15px 34px;font-size:18px;border-radius:16px}
+.jp-in{border:0;background:none;color:var(--orange);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+@media(prefers-reduced-motion:reduce){.jp-box,.jp-spools i{transition:none;animation:none!important;transform:none;opacity:1}}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -432,15 +436,15 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
  <a href="#account" id="tabAccA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="tabAcc">Sign in</span></a>
  <button type="button" id="dockCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.5"/></svg><span>Cart</span><b id="dockN" hidden>0</b></button>
 </nav>
-<div class="nt" id="joinPop" hidden role="dialog" aria-labelledby="jpH">
-  <div class="nt-top"><img src="assets/logo.webp" alt="" width="22" height="22"><span>Laser Lab</span><small>now</small><button class="nt-x" id="jpX" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="nt-body">
-    <div class="nt-txt"><h3 id="jpH">Join the Print Club</h3><p>Get a stamp for every print you buy. Collect 6 and your next Flexi animal is free.</p></div>
-    <div class="nt-card" aria-hidden="true"><div class="nt-st"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>your print card</small></div>
-  </div>
-  <div class="nt-btns"><button class="btn" id="jpGo" type="button">Join free</button><button class="btn line" id="jpIn" type="button">Sign in</button></div>
-  <div class="nt-time"><i></i></div>
-</div>
+<div class="jp" id="joinPop" hidden role="dialog" aria-modal="true" aria-labelledby="jpH"><div class="jp-box">
+  <button class="jp-x" id="jpX" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="jp-spools" aria-hidden="true"><i style="--c:#E8321E"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a2a31"/><circle cx="20" cy="20" r="15" fill="#E8321E"/><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1 2.2"/><circle cx="20" cy="20" r="7" fill="#2a2a31"/><circle cx="20" cy="20" r="3.2" fill="#0d0c0e"/></svg></i><i style="--c:#FF7A1F"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a2a31"/><circle cx="20" cy="20" r="15" fill="#FF7A1F"/><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1 2.2"/><circle cx="20" cy="20" r="7" fill="#2a2a31"/><circle cx="20" cy="20" r="3.2" fill="#0d0c0e"/></svg></i><i style="--c:#FFC531"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a2a31"/><circle cx="20" cy="20" r="15" fill="#FFC531"/><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1 2.2"/><circle cx="20" cy="20" r="7" fill="#2a2a31"/><circle cx="20" cy="20" r="3.2" fill="#0d0c0e"/></svg></i><i style="--c:#7CD13B"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a2a31"/><circle cx="20" cy="20" r="15" fill="#7CD13B"/><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1 2.2"/><circle cx="20" cy="20" r="7" fill="#2a2a31"/><circle cx="20" cy="20" r="3.2" fill="#0d0c0e"/></svg></i><i style="--c:#2F6BFF"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a2a31"/><circle cx="20" cy="20" r="15" fill="#2F6BFF"/><circle cx="20" cy="20" r="15" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" stroke-dasharray="1 2.2"/><circle cx="20" cy="20" r="7" fill="#2a2a31"/><circle cx="20" cy="20" r="3.2" fill="#0d0c0e"/></svg></i></div>
+  <h3 id="jpH">join the print club</h3>
+  <p>Make a free account to collect stamps on your print card and check out faster.</p>
+  <ul><li>6 stamps: <b>free Flexi</b></li><li>checkout: <b>faster</b></li></ul>
+  <button class="btn" id="jpGo" type="button">Sign up free</button>
+  <button class="jp-in" id="jpIn" type="button">I already have an account</button>
+</div></div>
 <div class="lwipe" id="lwipe" aria-hidden="true"></div>
 <div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast"></div>
@@ -650,15 +654,14 @@ const ME={card:null};
 // laser wipe between tabs (FGN-style page wipe)
 let wiped=false;function wipe(){if(!wiped){wiped=true;return}const w=document.getElementById('lwipe');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
 $('#dockCart').onclick=()=>openCart();
-// first-visit "Join the Print Club" notification: shows over the store a few seconds after you arrive
+// first-visit "join the print club" popup (like FGN's join the nail club), shown over the store a few seconds after arriving
 (function(){let seen=false;try{seen=localStorage.getItem('ll-join')==='1'}catch(e){}if(seen)return;
- const nt=$('#joinPop');let timer;
- const shut=(dir)=>{clearTimeout(timer);nt.style.transform=dir==='x'?'translateX(120%)':'';nt.classList.remove('on');setTimeout(()=>{nt.hidden=true;nt.style.transform=''},500);try{localStorage.setItem('ll-join','1')}catch(e){}};
+ const pop=$('#joinPop');
+ const shut=()=>{pop.classList.remove('on');setTimeout(()=>{pop.hidden=true;if($('#sheet').hidden)document.body.classList.remove('modal')},300);try{localStorage.setItem('ll-join','1')}catch(e){}};
  const show=()=>{if(ME.card||location.hash==='#account')return;if(!$('#sheet').hidden||document.querySelector('.mpop')){setTimeout(show,2500);return}
-  nt.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>nt.classList.add('on')));timer=setTimeout(()=>{if(!nt.matches(':hover'))shut()},14000)};
- const wait=()=>{const sp=document.getElementById('splash');if(sp&&sp.isConnected&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,2800)};setTimeout(wait,600);
- $('#jpX').onclick=()=>shut();
- let sx=null;nt.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX});nt.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>60)shut('x');sx=null});
+  pop.hidden=false;document.body.classList.add('modal');requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('on')));setTimeout(()=>$('#jpGo').focus({preventScroll:true}),400)};
+ const wait=()=>{const sp=document.getElementById('splash');if(sp&&sp.isConnected&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,2500)};setTimeout(wait,600);
+ $('#jpX').onclick=shut;pop.onclick=e=>{if(e.target===pop)shut()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)shut()});
  $('#jpGo').onclick=()=>{shut();location.hash='#account';setTimeout(()=>window.llSetMode&&llSetMode('up'),80)};
  $('#jpIn').onclick=()=>{shut();location.hash='#account';setTimeout(()=>window.llSetMode&&llSetMode('in'),80)};})();
 
