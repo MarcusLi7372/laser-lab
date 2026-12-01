@@ -82,13 +82,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
 .x{position:absolute;z-index:5;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px}
 .note{font-size:13px;color:var(--muted)}
 
-.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:40px 0 20px;scroll-margin-top:90px}@media(max-width:760px){.contact{grid-template-columns:1fr}}
-.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.cbox h2{margin:0;font-size:30px}
-.handle{font-weight:800;font-size:20px;color:var(--orange);margin:6px 0 8px;word-break:break-all}
-.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mc button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-weight:700;text-align:left}
-.mc button[aria-pressed=true]{border-color:var(--orange);background:rgba(255,122,31,.15)}
-.row2{display:flex;gap:10px}.row2 .btn{text-align:center;text-decoration:none}
-.rules{display:grid;gap:12px}.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.rule b{color:var(--orange)}.rule p{margin:4px 0 0;color:var(--muted)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:700;text-align:left}.seg button small{display:block;color:var(--muted);font-weight:600}
 .seg button[aria-pressed=true]{border-color:var(--orange);background:rgba(255,122,31,.15)}.seg button:disabled{opacity:.4}
 
@@ -107,6 +100,25 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
 @keyframes rankPop{from{opacity:0;transform:scale(0) rotate(-30deg)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @media(prefers-reduced-motion:reduce){.card,.rank,.card.hot::after{animation:none}.card:hover .ph img{transform:none}}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:24px 0 30px;animation:cardIn .5s cubic-bezier(.2,.9,.25,1.1) backwards}
+.ig{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);display:grid;gap:14px;align-content:start}
+.ig h2{margin:0;font-size:clamp(50px,6vw,72px);line-height:1;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#FF7A1F,#E8321E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.handle{font-size:18px;font-weight:800;color:var(--orange);word-break:break-all}
+.ig p{margin:0;color:var(--muted)}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mc button{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;font-weight:700;text-align:left;transition:border-color .2s,transform .2s}
+.mc button:hover{transform:translateY(-2px)}.mc button[aria-pressed=true]{border-color:var(--orange);background:rgba(255,122,31,.15)}
+.row2{display:flex;gap:10px;flex-wrap:wrap}.row2 .btn{flex:1;text-align:center;text-decoration:none;min-width:150px}
+.copy{border:0;background:none;font-size:14px;color:var(--orange);text-decoration:underline;text-underline-offset:3px;padding:0;justify-self:start}
+.iggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#fff;padding:10px;border-radius:14px;transform:rotate(1.5deg);box-shadow:0 20px 40px -22px rgba(0,0,0,.8)}
+.iggrid button{border:0;padding:0;background:#f4f4f6;border-radius:8px;aspect-ratio:1;overflow:hidden}.iggrid img{width:100%;height:100%;object-fit:contain;transition:transform .3s}.iggrid button:hover img{transform:scale(1.08)}
+.rules{display:grid;gap:12px;align-content:start}
+.rule{background:var(--card);border-radius:18px;padding:18px 20px;border:1.5px solid var(--line);animation:cardIn .5s cubic-bezier(.2,.9,.25,1.1) backwards}
+.rule:nth-child(2){animation-delay:.08s}.rule:nth-child(3){animation-delay:.16s}.rule:nth-child(4){animation-delay:.24s}
+.rule b{color:var(--orange);font-size:22px;font-weight:900;display:block;line-height:1.1;margin-bottom:6px}
+.rule p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.cartbtn[aria-current=page]{border-color:var(--orange);color:var(--orange)}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -191,38 +203,45 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.92);border-botto
   <div class="top">
     <a class="brand" href="./" aria-label="Laser Lab shop"><img src="assets/logo.webp" alt=""><b>LASER <i>LAB</i></b></a>
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search prints, like vase or dino" aria-label="Search products"></label>
-    <a class="cartbtn" href="#contact" style="text-decoration:none">Contact</a>
+    <a class="cartbtn" id="tabContact" href="#contact" style="text-decoration:none">Contact</a>
     <button class="cartbtn" id="cartBtn" aria-label="Open cart">Cart <b id="cartN" hidden>0</b></button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Categories"></div>
 </div></header>
 
 <main class="wrap">
+<section class="view" data-view="shop">
   <div class="banner">Printed in Richmond Hill by Liam <span>·</span> Free pickup <span>·</span> Ships in Canada in about 24 hours <span>·</span> Free shipping over $10</div>
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>
 No prints match that. Try "vase", "flexi" or "pen".</p>
-
-<section class="contact" id="contact">
-  <div class="cbox">
-    <h2>contact</h2>
-    <div class="handle sel" id="cMail">liam.li@hts.on.ca</div>
-    <p>Pick what it's about and we'll open an email for you, already filled in.</p>
-    <div class="mc" id="mcTopic" role="group" aria-label="What is it about?">
-      <button type="button" data-v="Custom print request">Custom print request</button>
-      <button type="button" data-v="Question about my order">Question about my order</button>
-      <button type="button" data-v="Shipping or pickup">Shipping or pickup</button>
-      <button type="button" data-v="Something else">Something else</button>
+</section>
+<section class="view" data-view="contact" hidden>
+  <div class="contact">
+    <div class="ig">
+      <h2>contact</h2>
+      <div class="handle" id="cMail">liam.li@hts.on.ca</div>
+      <p>Questions, custom prints or help with an order: tap what it's about and we'll open an email for you.</p>
+      <div class="mc" id="mcTopic" role="group" aria-label="What is it about?">
+        <button type="button" data-v="Custom print request">Custom print</button>
+        <button type="button" data-v="Question about my order">My order</button>
+        <button type="button" data-v="Shipping or pickup">Shipping or pickup</button>
+        <button type="button" data-v="Something else">Something else</button>
+      </div>
+      <div class="row2"><a class="btn" id="mcGo" href="mailto:liam.li@hts.on.ca">Email Laser Lab</a><button class="btn line" id="goShop" type="button">Back to the shop</button></div>
+      <button class="copy" id="mcCopy" type="button">copy liam.li@hts.on.ca</button>
+      <div class="iggrid" id="iggrid" aria-label="Some of our prints"></div>
     </div>
-    <div class="row2"><a class="btn" id="mcGo" href="mailto:liam.li@hts.on.ca">Email Laser Lab</a><button class="btn line" id="mcCopy" type="button">Copy email</button></div>
-  </div>
-  <div class="rules">
-    <div class="rule"><b>ships in about 24 hours</b><p>Every print is made by Liam. Orders ship anywhere in Canada.</p></div>
-    <div class="rule"><b>free shipping over $10</b><p>Orders under $10 ship for $5. Pickup is always free.</p></div>
-    <div class="rule"><b>pickup in Richmond Hill</b><p>Choose pickup at checkout and you'll see the address after you order.</p></div>
+    <div class="rules">
+      <div class="rule"><b>ships in about 24 hours</b><p>Every print is made by Liam and ships anywhere in Canada.</p></div>
+      <div class="rule"><b>free shipping over $10</b><p>Orders under $10 ship for a small fee. Pickup is always free.</p></div>
+      <div class="rule"><b>pickup in Richmond Hill</b><p>Choose pickup at checkout and you'll see the address after you order.</p></div>
+      <div class="rule"><b>custom prints</b><p>Want a colour or print that isn't in the shop? Pick "Custom print" and tell us what you want.</p></div>
+    </div>
   </div>
 </section>
+
 <div class="vcount" id="viewCount" hidden aria-live="polite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b> views</span></div>
 </main>
 
@@ -375,6 +394,15 @@ function done(sent,paid){
   openSheet(`<div class="det"><h2>${paid?'Paid! Thank you':sent?'Order sent! Thank you':'Almost done'}</h2>${sent||paid?'':'<p>Your email app opened with your order filled in. Press <b>Send</b> to finish.</p>'}<p>${items}</p><div class="tot"><span>Total</span><span>$${t} CAD</span></div>
   <div class="qbox">${ship?`<b>Ships in about 24 hours</b><p class="note" style="margin:6px 0 0">${paid?'Already paid. ':"We'll email you how to pay. "}We'll email you when it's on the way.</p>`:`<b>Ready in about ${READY_HOURS} hours</b><p style="margin:4px 0 0">Around <b>${readyAt()}</b></p><p style="margin:8px 0 0">Pick up at <b>${PICKUP}</b></p><p class="note" style="margin:6px 0 0">${paid?'Already paid.':'You pay at pickup.'}</p>`}</div><button class="btn" onclick="document.getElementById('sheet').click()">Keep shopping</button></div>`,'cart');
 }
+
+// tabs: shop / contact (like the FGN template)
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);$('#chips').hidden=v!=='shop';$('#tabContact').setAttribute('aria-current',v==='contact'?'page':'false');scrollTo({top:0,behavior:'smooth'})}
+const route=()=>showView(location.hash==='#contact'?'contact':'shop');addEventListener('hashchange',route);route();
+$('#goShop').onclick=()=>{history.pushState('',document.title,location.pathname);showView('shop')};
+$('.brand').addEventListener('click',e=>{if(location.hash==='#contact'){e.preventDefault();history.pushState('',document.title,location.pathname);showView('shop')}});
+$('#q').addEventListener('focus',()=>{if(location.hash==='#contact'){history.pushState('',document.title,location.pathname);showView('shop')}});
+$('#iggrid').innerHTML=['dino-holder','bunny','spiral','snake','twist-vase','seal','organizer','otter','gem-cup'].map(id=>{const p=P.find(x=>x.id===id);return `<button type="button" data-id="${id}" aria-label="${esc(p.n)}"><img src="${img(p)}" alt="" loading="lazy"></button>`}).join('');
+$('#iggrid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openProduct(b.dataset.id)};
 // contact: multiple choice -> prefilled email
 (function(){let topic='';const mc=$('#mcTopic'),go=$('#mcGo');
  const upd=()=>{go.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Laser Lab: '+(topic||'Question'))+'&body='+encodeURIComponent(topic==='Custom print request'?'Hi Liam, I would like a custom print of: \n\nColour: \nHow many: ':topic==='Question about my order'?'Hi Liam, my order name is: \n\nMy question: ':topic==='Shipping or pickup'?'Hi Liam, my question about shipping or pickup: ':'Hi Liam, ')};upd();
