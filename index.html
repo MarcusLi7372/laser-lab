@@ -200,6 +200,7 @@ body.modal .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 .pr-bar{height:6px;border-radius:6px;background:rgba(255,245,236,.08);margin:10px 0 6px;overflow:hidden}.pr-bar i{display:block;height:100%;width:var(--p,0%);background:var(--hot);transition:width .25s linear}
 .pr-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pr-go{margin-top:12px}
+@media(min-width:561px) and (max-width:860px){.printer{max-width:520px;width:100%;justify-self:center}}
 @media(max-width:860px){.pr-bed{aspect-ratio:16/10}.hero-txt>p{font-size:15px}}
 .how{margin:46px 0 10px}.how h2{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);margin:0 0 16px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:st}@media(max-width:760px){.how ol{grid-template-columns:1fr}}
@@ -235,6 +236,8 @@ main.wrap{padding-bottom:20px}
 .jp-box .btn{width:auto;padding:15px 34px;font-size:18px;border-radius:16px}
 .jp-in{border:0;background:none;color:var(--orange);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px}
 @media(prefers-reduced-motion:reduce){.jp-box,.jp-spools i{transition:none;animation:none!important;transform:none;opacity:1}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:12px}
+.card:focus-visible{outline-offset:2px}
 /* cart */
 .cart{max-width:520px;grid-template-columns:1fr}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -490,7 +493,8 @@ const FREE_SHIP=10,SHIP_FEE=5;
 /* Paste the PayPal Client ID from Liam's family's PayPal Business account here to turn on online payment. Empty = online payment shows as coming soon. */
 const PAYPAL_CLIENT_ID='';
 const TOP3=['dino-holder','bunny','spiral'];
-const readyAt=()=>new Date(Date.now()+READY_HOURS*36e5).toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+/* Ready time snaps into pickup hours (9 a.m. to 8 p.m.) so it never says 1:44 a.m. */
+const readyAt=()=>{const d=new Date(Date.now()+READY_HOURS*36e5);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);const h=d.getHours();if(h<9){d.setHours(9,0,0,0)}else if(h>=20){d.setDate(d.getDate()+1);d.setHours(9,0,0,0)}return d.toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 const inCart=id=>cart.filter(x=>x.id===id).reduce((a,b)=>a+b.q,0);
 const left=p=>Math.max(0,(STOCK[p.id]??0)-inCart(p.id));
 const stockTag=p=>{const n=STOCK[p.id]??0;return n>0?`<span class="stk">${n} in stock</span>`:'<span class="stk out">Sold out</span>'};
@@ -655,9 +659,9 @@ const ME={card:null};
 let wiped=false;function wipe(){if(!wiped){wiped=true;return}const w=document.getElementById('lwipe');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
 $('#dockCart').onclick=()=>openCart();
 // first-visit "join the print club" popup (like FGN's join the nail club), shown over the store a few seconds after arriving
-(function(){let seen=false;try{seen=localStorage.getItem('ll-join')==='1'}catch(e){}if(seen)return;
+(function(){let seen=false;try{const t=+localStorage.getItem('ll-club')||0;seen=Date.now()-t<3*864e5}catch(e){}if(seen)return;
  const pop=$('#joinPop');
- const shut=()=>{pop.classList.remove('on');setTimeout(()=>{pop.hidden=true;if($('#sheet').hidden)document.body.classList.remove('modal')},300);try{localStorage.setItem('ll-join','1')}catch(e){}};
+ const shut=()=>{pop.classList.remove('on');setTimeout(()=>{pop.hidden=true;if($('#sheet').hidden)document.body.classList.remove('modal')},300);try{localStorage.setItem('ll-club',Date.now())}catch(e){}};
  const show=()=>{if(ME.card||location.hash==='#account')return;if(!$('#sheet').hidden||document.querySelector('.mpop')){setTimeout(show,2500);return}
   pop.hidden=false;document.body.classList.add('modal');requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('on')));setTimeout(()=>$('#jpGo').focus({preventScroll:true}),400)};
  const wait=()=>{const sp=document.getElementById('splash');if(sp&&sp.isConnected&&!sp.hidden&&getComputedStyle(sp).display!=='none'&&getComputedStyle(sp).opacity!=='0'){setTimeout(wait,400);return}setTimeout(show,2500)};setTimeout(wait,600);
