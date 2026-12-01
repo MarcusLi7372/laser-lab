@@ -401,7 +401,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a href="#order" data-v="order" class="off"><span class="n">4</span>Order</a>
       <a href="#products" data-v="products" class="prodtab"><span class="ic" aria-hidden="true">▦ </span><span class="lg">All products</span><span class="sm">Products</span></a>
     </nav>
-    <a class="shopall" href="./"><span class="ic" aria-hidden="true">⚡ </span>Simple shop</a>
+    <a class="shopall" href="./"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px"><path fill="currentColor" d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> </span>Simple shop</a>
   </header>
 
   <section class="catalog" id="catalog" hidden aria-live="polite"></section>
@@ -939,7 +939,7 @@ function finishPrint(){if(isMobile()&&view==='print'&&!(engr&&!engr.done))setTim
   renderPrintBtn();
 }
 function renderPrintBtn(){const b=$('#to-design');const busy=engr&&!engr.done;b.disabled=!!busy;
-  b.textContent=busy?'Engraving your name…':state.printDone?'Spin it & customize →':'Skip to customizing';b.className=busy?'cta ghost':state.printDone?'cta pulse':'cta ghost'}
+  b.textContent=busy?'Engraving your name…':state.printDone?'Spin it & customize':'Skip to customizing';b.className=busy?'cta ghost':state.printDone?'cta pulse':'cta ghost'}
 
 /* Questions while printing */
 const QUESTIONS=[
@@ -1036,12 +1036,12 @@ function showCatalog(v){
   $$('.tabs a').forEach(a=>a.removeAttribute('aria-current'));$('.prodtab').setAttribute('aria-current','page');
   const p=CAT_P.find(x=>'p-'+x.id===v);
   if(!p){c.innerHTML=`<div class="cat-in"><div class="cat-head"><div><h2>All products</h2><p>${CAT_P.length} prints, made in Richmond Hill. Every print comes in red, orange or blue.</p></div>
-    <label class="cat-q"><span aria-hidden="true">🔍</span><input id="catQ" type="search" placeholder="Search prints" aria-label="Search products"></label></div><div class="cat-grid" id="catGrid"></div></div>`;
+    <label class="cat-q"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#FF7A1F" stroke-width="2.4" stroke-linecap="round" style="flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg><input id="catQ" type="search" placeholder="Search prints" aria-label="Search products"></label></div><div class="cat-grid" id="catGrid"></div></div>`;
     const draw=()=>{const q=$('#catQ').value.trim().toLowerCase();$('#catGrid').innerHTML=CAT_P.filter(x=>!q||(x.n+' '+x.d+' '+x.k).toLowerCase().includes(q)).map(x=>`<a class="cat-card" href="#p-${x.id}"><img src="${pimg(x)}" alt="${x.n}" loading="lazy"><div><b>${x.n}</b><span>$${x.p}</span></div></a>`).join('')||'<p style="color:var(--muted)">No prints match that.</p>';
       if(!reduce)[...$('#catGrid').children].forEach((el,i)=>{el.style.animationDelay=(i*.035)+'s';el.classList.add('rise')})};
     $('#catQ').addEventListener('input',draw);draw();return}
   let col=0,q=1;const cats={desk:'Desk',decor:'Decor',fidget:'Fidget',flexi:'Flexi animal'};
-  c.innerHTML=`<div class="cat-in"><button class="pp-back" onclick="location.hash='products'">← All products</button><div class="pp">
+  c.innerHTML=`<div class="cat-in"><button class="pp-back" onclick="location.hash='products'"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M15 5l-7 7 7 7"/></svg> All products</button><div class="pp">
     <div class="pp-gal"><img class="big" id="ppBig" src="${pimg(p)}" alt="${p.n}">${p.imgs>1?`<div class="pp-th">${Array.from({length:p.imgs},(_,i)=>`<button data-i="${i+1}" aria-current="${!i}" aria-label="Photo ${i+1}"><img src="${pimg(p,i+1)}" alt=""></button>`).join('')}</div>`:''}</div>
     <div class="pp-info"><div><div class="kick">${cats[p.c]}</div><h2>${p.n}</h2></div><div class="pp-price">$${p.p}</div><p>${p.d}</p>
       <div><div class="group-h"><b>Color</b><span id="ppCol">${CHECKOUT_COLORS[0][0]}</span></div><div class="swatches" id="ppSw">${CHECKOUT_COLORS.map((x,i)=>`<button class="sw" style="background:${x[1]}" data-i="${i}" aria-label="${x[0]}" aria-pressed="${!i}"></button>`).join('')}</div>
@@ -1160,7 +1160,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();if(!state.cart.lengt
 
 /* Reviews */
 let stars=0,db=null,myId=null,reviews=[],local=[];
-for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label',i+' star'+(i>1?'s':''));
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z"/></svg>';b.setAttribute('aria-label',i+' star'+(i>1?'s':''));
   b.onclick=()=>{stars=i;$$('#stars button').forEach((x,j)=>x.classList.toggle('on',j<i))};
   b.onmouseenter=()=>$$('#stars button').forEach((x,j)=>x.classList.toggle('on',j<i));
   b.onmouseleave=()=>$$('#stars button').forEach((x,j)=>x.classList.toggle('on',j<stars));$('#stars').appendChild(b)}
@@ -1168,9 +1168,9 @@ function renderReviews(){const all=reviews.concat(local.filter(l=>!reviews.some(
   if(!all.length){ul.innerHTML='<li class="empty" style="display:block">No reviews yet. Order a print and be the first.</li>';$('#rv-avg').textContent='';$('#s-rate').hidden=true;return}
   const avg=all.reduce((a,r)=>a+(+r.stars||0),0)/all.length;
   $('#rv-avg').innerHTML=`${avg.toFixed(1)}<small>${all.length} review${all.length>1?'s':''}</small>`;
-  $('#s-rate').hidden=false;$('#s-rate').innerHTML=`<b>★ ${avg.toFixed(1)}</b> · ${all.length} review${all.length>1?'s':''}`;
+  $('#s-rate').hidden=false;$('#s-rate').innerHTML=`<b><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z"/></svg> ${avg.toFixed(1)}</b> · ${all.length} review${all.length>1?'s':''}`;
   ul.innerHTML='';all.forEach(r=>{const li=document.createElement('li');const s=Math.max(1,Math.min(5,+r.stars||0));
-    li.innerHTML=`<div class="s">${'★'.repeat(s)}${'☆'.repeat(5-s)}</div><p></p><span></span>`;li.querySelector('p').textContent=String(r.text||'');
+    li.innerHTML=`<div class="s">${'<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z"/></svg>'.repeat(s)}${'<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" style="vertical-align:-.12em"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z"/></svg>'.repeat(5-s)}</div><p></p><span></span>`;li.querySelector('p').textContent=String(r.text||'');
     li.querySelector('span').textContent=[r.name||'A customer',r.product].filter(Boolean).join(' · ');ul.appendChild(li)})}
 (async()=>{try{if(!window.claude||!window.claude.use)return;db=await window.claude.use('db');const u=await window.claude.use('user');if(u)myId=await u.id()}catch(e){db=null}
   if(!db)return;let tm=setTimeout(()=>{$('#rv-note').textContent='Reviews can\'t be reached right now.'},10000);

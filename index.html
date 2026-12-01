@@ -251,7 +251,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
         <p class="err" id="cfErr"></p>
         <div class="row2"><button class="btn" id="mcGo" type="button">Send to Laser Lab</button><button class="btn line" id="goShop" type="button">Back to the shop</button></div>
       </div>
-      <div class="cfDone" id="cfDone" hidden><b>Sent! ✓</b><p>Liam will reply to your email soon.</p></div>
+      <div class="cfDone" id="cfDone" hidden><b>Sent! <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M5 12.5l4.5 4.5L19 7"/></svg></b><p>Liam will reply to your email soon.</p></div>
       <button class="copy" id="mcCopy" type="button">copy liam.li@hts.on.ca</button>
       <div class="iggrid" id="iggrid" aria-label="Some of our prints"></div>
     </div>
@@ -342,7 +342,7 @@ function openProduct(id){
   const p=P.find(x=>x.id===id),house=HOUSE(p);let q=1,who='';
   const th=Array.from({length:p.imgs},(_,i)=>`<img src="${img(p,i+1)}" alt="" data-i="${i+1}" aria-current="${i===0}">`).join('');
   const qs=house?`<div class="qbox"><h4 style="margin-top:0">Who is this print for?</h4><div class="opts" id="qWho">${WHO.map(w=>`<button aria-pressed="false">${w}</button>`).join('')}</div></div>`:'';
-  openSheet(`<div class="gal"><button class="x" aria-label="Close">✕</button><img class="main" src="${img(p)}" alt="${esc(p.n)}">${p.imgs>1?`<div class="thumbs">${th}</div>`:''}</div>
+  openSheet(`<div class="gal"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img class="main" src="${img(p)}" alt="${esc(p.n)}">${p.imgs>1?`<div class="thumbs">${th}</div>`:''}</div>
   <div class="det"><div><span class="tag">${{desk:'Desk',decor:'Decor',fidget:'Fidget',flexi:'Flexi animal'}[p.c]}</span><h2>${esc(p.n)}</h2></div><div class="price">$${p.p}</div><p>${esc(p.d)}</p>
   ${qs}<p class="note">You get it just like the photo.</p>
   <div>${stockTag(p)}</div>
@@ -378,12 +378,12 @@ const shipCost=()=>how==='ship'&&total()<FREE_SHIP?SHIP_FEE:0;
 const grand=()=>total()+shipCost();
 const PROV=['ON','QC','BC','AB','MB','SK','NS','NB','NL','PE','YT','NT','NU'];
 function openCart(){
-  if(!cart.length){openSheet(`<div class="det"><button class="x" aria-label="Close" style="position:static;align-self:flex-end;background:var(--card2)">✕</button><h2>Your cart is empty</h2><p>Tap a print to add it.</p></div>`,'cart');return}
+  if(!cart.length){openSheet(`<div class="det"><button class="x" aria-label="Close" style="position:static;align-self:flex-end;background:var(--card2)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Your cart is empty</h2><p>Tap a print to add it.</p></div>`,'cart');return}
   if(!PAYPAL_CLIENT_ID)pay='later';else if(how==='ship')pay='online';
   const keep={};document.querySelectorAll('#sheet input,#sheet select,#sheet textarea').forEach(el=>{if(el.id)keep[el.id]=el.value});
   const rows=cart.map((it,i)=>{const p=P.find(x=>x.id===it.id);return `<div class="row"><img src="${img(p)}" alt=""><div><b>${esc(p.n)}</b><br><small>${it.who?'For: '+esc(it.who)+' · ':''}${it.q} × $${p.p}</small></div><span>$${p.p*it.q}</span><button data-rm="${i}">Remove</button></div>`}).join('');
   const sc=shipCost(),need=FREE_SHIP-total();
-  openSheet(`<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" aria-label="Close" style="position:static;background:var(--card2)">✕</button></div>
+  openSheet(`<div class="det"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="x" aria-label="Close" style="position:static;background:var(--card2)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div>${rows}</div>
   <b>How do you want it?</b>
   <div class="seg" id="segHow"><button type="button" data-v="pickup" aria-pressed="${how==='pickup'}">Pickup<small>Free · Richmond Hill · ready in about ${READY_HOURS} hours</small></button><button type="button" data-v="ship" aria-pressed="${how==='ship'}">Ship in Canada<small>${total()>=FREE_SHIP?'Free shipping':'$'+SHIP_FEE+' · free over $'+FREE_SHIP} · ships in about 24 hours</small></button></div>
