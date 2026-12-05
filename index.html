@@ -365,6 +365,7 @@ button,a,.card,.pod{-webkit-tap-highlight-color:transparent}
 .mk-b{padding:12px 14px 14px;display:grid;gap:4px;flex:1}.mk-p{color:var(--orange);font-weight:900;font-size:19px}.mk-b small{color:var(--muted)}.mk-b p{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .mk-act{display:flex;gap:6px;margin-top:auto;padding-top:8px}.mk-act .btn{padding:10px;font-size:14px}
 .mk-empty{grid-column:1/-1;text-align:center;padding:30px;border:2px dashed var(--line);border-radius:18px}.mk-empty p{color:var(--muted);margin:6px auto 0;max-width:46ch}
+.mk-adm{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,122,31,.1);border:1px solid rgba(255,122,31,.4);font-size:13.5px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -767,7 +768,7 @@ const MARKET_FEE=0.05;
   else G.innerHTML=data.map((l,i)=>`<article class="mk-card" style="--i:${i}"><div class="mk-ph"><img src="${esc(l.photo_url)}" alt="${esc(l.title)}" loading="lazy"></div><div class="mk-b"><b>${esc(l.title)}</b><span class="mk-p">$${$m(+l.price)}</span><small>Sold by ${esc(l.seller_name)} · ${+l.shipping?'shipping $'+$m(+l.shipping):'free shipping or pickup'}</small>${l.descr?`<p>${esc(l.descr)}</p>`:''}<div class="mk-act"><button class="btn" data-buy="${l.id}">Request to buy</button>${(ME.admin||(sbUser&&sbUser===l.seller))?`<button class="btn line" data-rm="${l.id}">Remove</button>`:''}</div></div></article>`).join('');
   window._mk=data||[];
   const S=$('#mkSellBox'),can=ME.admin||(ME.mem&&ME.mem.status==='approved');
-  S.innerHTML=can?`<details class="mk-form"><summary>Sell an item</summary><form id="mkF" class="cf" novalidate>
+  S.innerHTML=can?`<details class="mk-form"><summary>Sell an item</summary>${ME.admin?'<p class="mk-adm">You\'re signed in as a Laser Lab admin, so you can list without approval. Everyone else has to apply and be approved first.</p>':''}<form id="mkF" class="cf" novalidate>
    <label class="mk-up"><input type="file" id="mkPhoto" accept="image/jpeg,image/png,image/webp"><span id="mkPrev">Add a photo of your item</span></label>
    <input id="mkT" maxlength="60" placeholder="Item name">
    <div class="mk-two"><label>Your price ($)<input id="mkP" type="number" min="0.5" max="500" step="0.5" inputmode="decimal"></label><label>Shipping you charge ($)<input id="mkS" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></label></div>
