@@ -366,6 +366,7 @@ button,a,.card,.pod{-webkit-tap-highlight-color:transparent}
 .mk-act{display:flex;gap:6px;margin-top:auto;padding-top:8px}.mk-act .btn{padding:10px;font-size:14px}
 .mk-empty{grid-column:1/-1;text-align:center;padding:30px;border:2px dashed var(--line);border-radius:18px}.mk-empty p{color:var(--muted);margin:6px auto 0;max-width:46ch}
 .mk-adm{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,122,31,.1);border:1px solid rgba(255,122,31,.4);font-size:13.5px}
+.layered .lt{display:inline-block;font-style:normal;white-space:pre;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .35s cubic-bezier(.2,.8,.3,1);will-change:transform}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -922,5 +923,15 @@ if(location.hash==='#cart')openCart();
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
 p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");if(!box)return;box.hidden=false;var t0=performance.now(),d=1200,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function f(n){var k=rm?1:Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}).catch(function(){})})();</script>
+<script>
+/* Headline letters lean toward the cursor (desktop only) */
+(()=>{const h=document.querySelector('h1.layered');if(!h||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ setTimeout(()=>{h.querySelectorAll(':scope>span').forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>'<i class="lt">'+c.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</i>').join('')});
+  const L=[...h.querySelectorAll('.lt')];let raf=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const hr=h.getBoundingClientRect();if(my<hr.top-300||my>hr.bottom+300){L.forEach(l=>l.style.transform='');return}
+   L.forEach(l=>{const r=l.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),d=Math.hypot(dx,dy),f=Math.max(0,1-d/420);
+    l.style.transform=f?`translate(${(dx/d*6*f)||0}px,${(dy/d*6*f)||0}px) rotate(${(dx/d*14*f)||0}deg)`:''})})},{passive:true});
+  h.addEventListener('pointerleave',()=>{});},1400);})();
+</script>
 </body>
 </html>
