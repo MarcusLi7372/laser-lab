@@ -1206,23 +1206,23 @@ window.LeanText=function(root,o){o=o||{};root=root||document.body;if(root.__lt)r
   var g=document.createElement('span');g.className='lt-g';g.appendChild(frag);par.replaceChild(g,node);blocks.push(g)}
  function scan(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode())list.push(n);list.forEach(split)}
  function parts(b){return b.__lp||(b.__lp=[].slice.call(b.querySelectorAll(':scope > .lt-w.lt-L > .lt-c, :scope > .lt-w:not(.lt-L)')))}
- function frame(){raf=0;var R=o.radius||260,next=[];
+ function frame(){raf=0;var R=o.radius||300,next=[];
   for(var i=0;i<blocks.length;i++){var b=blocks[i];if(!b.isConnected){blocks.splice(i--,1);continue}var r=b.getBoundingClientRect();
    if(r.bottom<my-R||r.top>my+R||r.right<mx-R||r.left>mx+R||!r.width)continue;next.push(b)}
   active.forEach(function(b){if(next.indexOf(b)<0)parts(b).forEach(function(p){p.style.transform=''})});active=next;
   next.forEach(function(b){parts(b).forEach(function(p){var r=p.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/R);
-   if(!f){if(p.style.transform)p.style.transform='';return}var L=p.classList.contains('lt-c'),A=L?6:3,T=L?14:6;
+   if(!f){if(p.style.transform)p.style.transform='';return}var L=p.classList.contains('lt-c'),A=L?(o.move||10):6,T=L?(o.turn||22):12;
    p.style.transform='translate('+(dx/d*A*f).toFixed(1)+'px,'+(dy/d*A*f).toFixed(1)+'px) rotate('+(dx/d*T*f).toFixed(1)+'deg)'})})}
  function at(x,y){mx=x;my=y;if(!raf)raf=requestAnimationFrame(frame)}
  addEventListener('pointermove',function(e){if(e.pointerType!=='touch')at(e.clientX,e.clientY)},{passive:true});
- addEventListener('touchmove',function(e){var t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});
- addEventListener('touchend',function(){setTimeout(function(){at(-1e4,-1e4)},350)},{passive:true});
+ addEventListener('touchmove',function(e){var t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});addEventListener('touchstart',function(e){var t=e.touches[0];at(t.clientX,t.clientY)},{passive:true});
+ addEventListener('touchend',function(){setTimeout(function(){at(-1e4,-1e4)},900)},{passive:true});
  addEventListener('scroll',function(){blocks.forEach(function(b){b.__lp=null});if(mx>-1e3)at(mx,my)},{passive:true});
  var q;function later(){clearTimeout(q);q=setTimeout(function(){scan(root)},500)}
  setTimeout(function(){scan(root);new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].addedNodes.length;j++){var a=m[i].addedNodes[j];if(a.nodeType===3||(a.nodeType===1&&!a.classList.contains('lt-g'))){later();return}}}).observe(root,{childList:true,subtree:true})},o.delay||1600);
 };
 })();
 </script>
-<script>LeanText(document.body,{skip:'h1.layered,.loader,#printer .pr-scan'});JellyScroll('#grid > *, #mkGrid > *');CurveWall(document.getElementById('iggrid'),{max:190});XRay(document.getElementById('prImg'),{label:'layers + infill',hint:matchMedia('(hover:hover)').matches?'Hover to see inside the print':'Touch to see inside the print'});</script>
+<script>LeanText(document.body,{skip:'h1.layered,.loader,#printer .pr-scan',letterAt:13,delay:900});JellyScroll('#grid > *, #mkGrid > *');CurveWall(document.getElementById('iggrid'),{max:190});XRay(document.getElementById('prImg'),{label:'layers + infill',hint:matchMedia('(hover:hover)').matches?'Hover to see inside the print':'Touch to see inside the print'});</script>
 </body>
 </html>
