@@ -629,14 +629,14 @@ const P=[
  {id:'gem-cup',n:'Gem Cup',p:8,c:'desk',imgs:2,d:'Cup with cool folded gem-shaped sides. Use it for pens, makeup brushes or as a small vase.',k:'faceted geometric vase pencil'},
  {id:'twist-vase',n:'Twist Vase',p:9,c:'decor',imgs:3,d:'Tall vase with smooth spiral ridges that twist all the way up. Great for dried flowers.',k:'spiral flower'},
  {id:'wave-vase',n:'Wave Vase',p:25,c:'decor',imgs:1,d:'Big vase with a wide wavy bottom and a textured pattern you can feel.',k:'textured flower'},
- {id:'goblet-vase',n:'Green Cup',p:8,c:'decor',imgs:1,d:'Fancy green cup with a wide flared top on a little stand. Use it for flowers, pens, or to hide a small plant pot.',k:'trophy cup chalice planter flower green vase goblet'},
+ {id:'goblet-vase',n:'Greed Cup',p:7,c:'decor',imgs:2,d:'Fancy green cup with a wide flared top on a little stand. Use it for flowers, pens, or to hide a small plant pot.',k:'trophy cup chalice planter flower green vase goblet'},
  {id:'reindeer',n:'Reindeer',p:10,c:'decor',imgs:1,d:'Ribbed reindeer with antlers. A fun holiday decoration for a shelf or table.',k:'deer christmas holiday antlers'},
  {id:'moose',n:'Moose Shelf Sitter',p:6,c:'decor',imgs:1,d:'Silly moose with long dangly legs that sits on the edge of a shelf or plant pot. Pot not included.',k:'shelf buddy antlers'},
  {id:'ghost',n:'Ghost Fruit',p:5,c:'decor',imgs:1,d:'Little square ghost fruit with a surprised face. Cute desk decoration.',k:'halloween spooky ghost fruit buddy'},
  {id:'pyramid',n:'Pixel Pyramid',p:4,c:'decor',imgs:2,d:'Pyramid made of tiny stepped blocks that look like pixels. Cool desk art.',k:'geometric sculpture'},
  {id:'spiral',n:'Pop-Up Spiral',p:8,c:'fidget',imgs:3,d:'Pull the stick and the rings pop up into a cone, push it down and it goes flat again. Very satisfying.',k:'fidget toy cone'},
  {id:'slinky-cat',n:'Slinky Cat',p:5,c:'fidget',imgs:2,d:'Stretchy cat with a springy body that bends and stretches like a slinky.',k:'stretchy spring kitty fidget'},
- {id:'long-cat',n:'Long Slinky Cat',p:9,c:'fidget',imgs:2,d:'Extra long stretchy cat with a springy ribbed body. Bend it, stretch it, or drape it across your desk.',k:'stretchy spring kitty fidget big long'},
+ {id:'macaron-clicker',n:'French Macaron Clicker',p:6,c:'fidget',imgs:1,d:'A French macaron you can click. The lid snaps open and shut over a creamy filling, with a satisfying click every time.',k:'macaron macaroon maccaro clicker fidget click snap blue dessert'},{id:'long-cat',n:'Long Slinky Cat',p:6,c:'fidget',imgs:2,d:'Extra long stretchy cat with a springy ribbed body. Bend it, stretch it, or drape it across your desk.',k:'stretchy spring kitty fidget big long'},
  {id:'tank-track',n:'Tank Track Fidget',p:7,c:'fidget',imgs:3,d:'Two gears inside a moving tank tread. Roll it on the table or spin the track with your thumb. Lies flat or stands up.',k:'tread gear chain roller fidget toy'},
  {id:'flexi-cat',n:'Flexi Cat',p:4,c:'flexi',imgs:1,d:'Bendy cat with moving joints. Wiggle it into any pose.',k:'articulated kitty'},
  {id:'shark',n:'Flexi Shark',p:4,c:'flexi',imgs:1,d:'Bendy shark with moving body parts that swish side to side.',k:'articulated fish'},
@@ -655,7 +655,7 @@ const img=(p,i=1)=>`shop/img/${p.id}-${i}c.webp`;
 const HOUSE=p=>p.c==='desk'||p.c==='decor';
 /* How many of each print Liam has ready. Change a number here when stock changes; 0 shows "Sold out" and the waiting list.
    PLACEHOLDER: every product is set to 3 until Liam sends his real counts. */
-const STOCK={organizer:3,'goblet-vase':3,'long-cat':3,'tank-track':3,'dino-holder':3,'pencil-cup':3,'gem-cup':3,'twist-vase':3,'wave-vase':3,reindeer:3,moose:3,ghost:3,pyramid:3,spiral:3,'slinky-cat':3,'flexi-cat':3,shark:3,ray:3,seal:3,bunny:3,otter:3,'mini-dino':3,snake:3};
+const STOCK={organizer:3,'macaron-clicker':3,'goblet-vase':3,'long-cat':3,'tank-track':3,'dino-holder':3,'pencil-cup':3,'gem-cup':3,'twist-vase':3,'wave-vase':3,reindeer:3,moose:3,ghost:3,pyramid:3,spiral:3,'slinky-cat':3,'flexi-cat':3,shark:3,ray:3,seal:3,bunny:3,otter:3,'mini-dino':3,snake:3};
 const WAITLIST_EMAIL='liam.li@hts.on.ca',ORDER_EMAIL=WAITLIST_EMAIL;
 const $m=n=>{n=Math.round(n*100)/100;return n%1?n.toFixed(2):String(n)};
 const PICKUP='23 Solar Street, Richmond Hill, ON',READY_HOURS=24;
