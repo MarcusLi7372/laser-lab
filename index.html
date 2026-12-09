@@ -503,7 +503,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
   <div class="acc" id="accOut">
     <div class="ig">
       <h2>join laser lab</h2>
-      <p>Make a free account to check out faster and collect stamps on your print card. Members can also apply to sell their own items on the Laser Lab Market.</p>
+      <p>Make a free account to check out faster and collect stamps on your print card. You can also sell your own items on the Laser Lab Market.</p>
       <div class="seg" id="accSeg"><button type="button" data-m="in" aria-pressed="true">Sign in</button><button type="button" data-m="up" aria-pressed="false">Sign up</button></div>
       <form id="accForm" class="cf" novalidate>
         <input id="aName" class="acc-up" autocomplete="name" placeholder="Your name" maxlength="60" hidden>
@@ -528,7 +528,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
       <h3 style="margin:0">join the laser lab team</h3>
       <div id="memState"></div>
       <form id="memForm" class="cf" novalidate hidden>
-        <p class="note" style="margin:0">Fill this out and Liam will review it. Approved members can sell their own items on the Laser Lab Market.</p>
+        <p class="note" style="margin:0">Fill this out and Liam will review it. You don't need to join the team to sell on the Market.</p>
         <input id="mName" autocomplete="name" placeholder="Your name" maxlength="60">
         <select id="mAge" aria-label="Age group" class="admq"><option value="">Age group</option><option>12 or under</option><option>13 to 17</option><option>18 or older</option></select>
         <textarea id="mAbout" rows="3" maxlength="500" placeholder="Tell Liam a little about you"></textarea>
@@ -550,7 +550,7 @@ No prints match that. Try "vase", "flexi" or "pen".</p>
 <section class="view" data-view="cart" hidden><div id="cartView"></div></section>
 <section class="view" data-view="market" hidden>
   <div class="mk-hero">
-    <div><h2>laser lab market</h2><p>Items made and sold by approved Laser Lab members. Each seller sets their own price and ships the item themselves.</p></div>
+    <div><h2>laser lab market</h2><p>Items made and sold by people like you. Anyone with a free account can list an item. Every item ships free: the seller covers shipping.</p></div>
     <div class="mk-how"><span><b>1</b>Pick an item</span><span><b>2</b>Send a request</span><span><b>3</b>Liam connects you with the seller</span></div>
   </div>
   <div class="mk-sell" id="mkSellBox"></div>
@@ -816,7 +816,7 @@ const MARKET_FEE=0.05;
   if(ME.admin){st.innerHTML='<p class="note" style="margin:0">You run Laser Lab, so you can sell on the Market and approve new members below.</p>';f.hidden=true}
   else if(!data){st.innerHTML='';f.hidden=false;if(!$('#mName').value)$('#mName').value=ME.card?.name||''}
   else if(data.status==='pending'){st.innerHTML='<div class="mstat pend"><b>Application sent</b><span>Liam is reviewing it. You\'ll see the result here.</span></div>';f.hidden=true}
-  else if(data.status==='approved'){st.innerHTML='<div class="mstat ok"><b>You\'re a Laser Lab member</b><span>You can now sell your items on the Market.</span><a class="btn" href="#market" style="margin-top:8px;text-align:center;text-decoration:none">Go to the Market</a></div>';f.hidden=true}
+  else if(data.status==='approved'){st.innerHTML='<div class="mstat ok"><b>You\'re a Laser Lab member</b><span>Welcome to the team.</span><a class="btn" href="#market" style="margin-top:8px;text-align:center;text-decoration:none">Go to the Market</a></div>';f.hidden=true}
   else{st.innerHTML='<div class="mstat no"><b>Not approved this time</b><span>You can update your answers and apply again.</span></div>';f.hidden=false;$('#mName').value=data.name||'';$('#mAbout').value=data.about||'';$('#mWants').value=data.wants||''}
   if(window.llMarket&&location.hash==='#market')llMarket()}
  $('#memForm').onsubmit=async e=>{e.preventDefault();const nm=$('#mName').value.trim(),age=$('#mAge').value,ab=$('#mAbout').value.trim(),wa=$('#mWants').value.trim();
@@ -836,40 +836,40 @@ const MARKET_FEE=0.05;
   const {data,error}=await sb.from('ll_listings').select('*').eq('status','active').order('created_at',{ascending:false}).limit(60);
   const G=$('#mkGrid');
   if(error)G.innerHTML='<p class="err">The market could not load right now.</p>';
-  else if(!data.length)G.innerHTML='<div class="mk-empty"><b>No items yet</b><p>Approved Laser Lab members will list their items here. Want to sell? Join the Laser Lab team from the Sign in page.</p></div>';
-  else G.innerHTML=data.map((l,i)=>`<article class="mk-card" style="--i:${i}"><div class="mk-ph"><img src="${esc(l.photo_url)}" alt="${esc(l.title)}" loading="lazy"></div><div class="mk-b"><b>${esc(l.title)}</b><span class="mk-p">$${$m(+l.price)}</span><small>Sold by ${esc(l.seller_name)} · ${+l.shipping?'shipping $'+$m(+l.shipping):'free shipping or pickup'}</small>${l.descr?`<p>${esc(l.descr)}</p>`:''}<div class="mk-act"><button class="btn" data-buy="${l.id}">Request to buy</button>${(ME.admin||(sbUser&&sbUser===l.seller))?`<button class="btn line" data-rm="${l.id}">Remove</button>`:''}</div></div></article>`).join('');
+  else if(!data.length)G.innerHTML='<div class="mk-empty"><b>No items yet</b><p>Be the first to sell something. Make a free account, then list your item below.</p></div>';
+  else G.innerHTML=data.map((l,i)=>`<article class="mk-card" style="--i:${i}"><div class="mk-ph"><img src="${esc(l.photo_url)}" alt="${esc(l.title)}" loading="lazy"></div><div class="mk-b"><b>${esc(l.title)}</b><span class="mk-p">$${$m(+l.price)}</span><small>Sold by ${esc(l.seller_name)} · free shipping</small>${l.descr?`<p>${esc(l.descr)}</p>`:''}<div class="mk-act"><button class="btn" data-buy="${l.id}">Request to buy</button>${(ME.admin||(sbUser&&sbUser===l.seller))?`<button class="btn line" data-rm="${l.id}">Remove</button>`:''}</div></div></article>`).join('');
   window._mk=data||[];
-  const S=$('#mkSellBox'),can=ME.admin||(ME.mem&&ME.mem.status==='approved');
-  S.innerHTML=can?`<details class="mk-form"><summary>Sell an item</summary>${ME.admin?'<p class="mk-adm">You\'re signed in as a Laser Lab admin, so you can list without approval. Everyone else has to apply and be approved first.</p>':''}<form id="mkF" class="cf" novalidate>
+  const S=$('#mkSellBox'),can=!!ME.card;
+  S.innerHTML=can?`<details class="mk-form"><summary>Sell an item</summary><form id="mkF" class="cf" novalidate>
    <label class="mk-up"><input type="file" id="mkPhoto" accept="image/jpeg,image/png,image/webp"><span id="mkPrev">Add a photo of your item</span></label>
    <input id="mkT" maxlength="60" placeholder="Item name">
-   <div class="mk-two"><label>Your price ($)<input id="mkP" type="number" min="0.5" max="500" step="0.5" inputmode="decimal"></label><label>Shipping you charge ($)<input id="mkS" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></label></div>
+   <div class="mk-two"><label>Your price ($)<input id="mkP" type="number" min="0.5" max="500" step="0.5" inputmode="decimal"></label><label>Your shipping cost ($)<input id="mkS" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></label></div>
    <textarea id="mkD" rows="2" maxlength="400" placeholder="Short description (size, colour, condition)"></textarea>
-   <p class="mk-fee" id="mkFee">Laser Lab keeps ${Math.round(FEE*100)}% of the item price. You pay for and arrange your own shipping.</p>
+   <p class="mk-fee" id="mkFee">Buyers see free shipping. You pay for shipping and send the item yourself. Laser Lab keeps ${Math.round(FEE*100)}% of the price.</p>
    <p class="err" id="mkErr"></p><button class="btn" id="mkGo" type="submit">List my item</button></form></details>`
-   :(ME.card?(ME.mem&&ME.mem.status==='pending'?'<div class="mk-cta"><b>Your application is being reviewed</b><span>Once Liam approves you, you can list items here.</span></div>':'<div class="mk-cta"><b>Want to sell here?</b><span>Apply to join the Laser Lab team and Liam will review it.</span><a class="btn" href="#account" style="text-decoration:none">Apply to join</a></div>'):'<div class="mk-cta"><b>Want to sell here?</b><span>Make a free account, then apply to join the Laser Lab team.</span><a class="btn" href="#account" style="text-decoration:none">Join Laser Lab</a></div>');
-  if(can){const fee=()=>{const p=+$('#mkP').value||0;$('#mkFee').textContent=p?`You get $${$m(p*(1-FEE))} per sale. Laser Lab keeps ${Math.round(FEE*100)}% ($${$m(p*FEE)}). You pay for and arrange your own shipping.`:`Laser Lab keeps ${Math.round(FEE*100)}% of the item price. You pay for and arrange your own shipping.`};$('#mkP').oninput=fee;
+   :(ME.card?(ME.mem&&ME.mem.status==='pending'?'<div class="mk-cta"><b>Your application is being reviewed</b><span>Once Liam approves you, you can list items here.</span></div>':'<div class="mk-cta"><b>Want to sell here?</b><span>Apply to join the Laser Lab team and Liam will review it.</span><a class="btn" href="#account" style="text-decoration:none">Apply to join</a></div>'):'<div class="mk-cta"><b>Want to sell here?</b><span>Make a free account and you can list an item right away.</span><a class="btn" href="#account" style="text-decoration:none">Make an account</a></div>');
+  if(can){const fee=()=>{const p=+$('#mkP').value||0,sh=+$('#mkS').value||0,k=p*(1-FEE)-sh;$('#mkFee').textContent=p?`Buyers pay $${$m(p)} with free shipping. Laser Lab keeps ${Math.round(FEE*100)}% ($${$m(p*FEE)})${sh?`, you pay $${$m(sh)} shipping`:''}, so you keep $${$m(Math.max(0,k))}.`:`Buyers see free shipping. You pay for shipping and send the item yourself. Laser Lab keeps ${Math.round(FEE*100)}% of the price.`;$('#mkFee').classList.toggle('err',p>0&&k<=0)};$('#mkP').oninput=fee;$('#mkS').oninput=fee;
    $('#mkPhoto').onchange=()=>{const f=$('#mkPhoto').files[0];if(f){const u=URL.createObjectURL(f);$('#mkPrev').innerHTML=`<img src="${u}" alt="">`}};
    $('#mkF').onsubmit=async e=>{e.preventDefault();const f=$('#mkPhoto').files[0],t=$('#mkT').value.trim(),pr=+$('#mkP').value,sh=+$('#mkS').value||0;
-    if(!f||!t||!(pr>0)){$('#mkErr').textContent='Add a photo, a name and a price.';return}if(f.size>3e6){$('#mkErr').textContent='That photo is too big. Use one under 3 MB.';return}
+    if(!f||!t||!(pr>0)){$('#mkErr').textContent='Add a photo, a name and a price.';return}if(pr*(1-FEE)-sh<=0){$('#mkErr').textContent='Your price has to be more than your shipping cost plus the fee.';return}if(f.size>3e6){$('#mkErr').textContent='That photo is too big. Use one under 3 MB.';return}
     const b=$('#mkGo');b.disabled=true;b.textContent='Uploading...';$('#mkErr').textContent='';
     const path=sbUser+'/'+Date.now()+'.'+(f.type.split('/')[1]||'jpg');const up=await sb.storage.from('ll-market').upload(path,f,{contentType:f.type});
     if(up.error){$('#mkErr').textContent="Couldn't upload the photo.";b.disabled=false;b.textContent='List my item';return}
     const url=sb.storage.from('ll-market').getPublicUrl(path).data.publicUrl;
-    const {error}=await sb.rpc('ll_add_listing',{p_title:t,p_price:pr,p_shipping:sh,p_descr:$('#mkD').value.trim(),p_photo:url});
+    const {error}=await sb.rpc('ll_add_listing',{p_title:t,p_price:pr,p_shipping:sh,p_descr:$('#mkD').value.trim(),p_photo:url,p_seller:ME.card?.name||''});
     b.disabled=false;b.textContent='List my item';if(error){$('#mkErr').textContent="Couldn't list your item. "+(error.message||'');return}
     toast('Your item is listed');mkBusy=false;llMarket()}}
  }finally{mkBusy=false}};
  $('#mkGrid').onclick=async e=>{const rm=e.target.closest('[data-rm]');if(rm){rm.disabled=true;const {error}=await sb.rpc('ll_remove_listing',{p_id:+rm.dataset.rm});toast(error?"Couldn't remove":'Removed');llMarket();return}
   const b=e.target.closest('[data-buy]');if(!b)return;const l=(window._mk||[]).find(x=>x.id==b.dataset.buy);if(!l)return;mkBuy(l)};
- function mkBuy(l){const pop=document.createElement('div');pop.className='mpop';pop.innerHTML=`<div class="mpop-c" role="dialog" aria-modal="true"><h3>Request to buy</h3><p><b>${esc(l.title)}</b> from ${esc(l.seller_name)}: $${$m(+l.price)}${+l.shipping?' + $'+$m(+l.shipping)+' shipping':''}</p>
+ function mkBuy(l){const pop=document.createElement('div');pop.className='mpop';pop.innerHTML=`<div class="mpop-c" role="dialog" aria-modal="true"><h3>Request to buy</h3><p><b>${esc(l.title)}</b> from ${esc(l.seller_name)}: $${$m(+l.price)}, free shipping</p>
   <div class="cf" style="text-align:left"><input id="bN" placeholder="Your name" autocomplete="name" value="${esc(ME.card?.name||'')}"><input id="bE" type="email" placeholder="Your email" autocomplete="email" value="${esc(ME.card?.email||'')}"><textarea id="bM" rows="2" placeholder="Message (optional)"></textarea><p class="err" id="bErr"></p></div>
   <p class="note" style="margin:0">Liam will email you to set up payment and connect you with the seller.</p><div class="mpop-b"><button class="btn" id="bGo">Send request</button><button class="btn line" id="bX">Cancel</button></div></div>`;
   document.body.appendChild(pop);document.body.classList.add('modal');requestAnimationFrame(()=>pop.classList.add('on'));
   const shut=()=>{pop.classList.remove('on');document.body.classList.remove('modal');setTimeout(()=>pop.remove(),250)};pop.onclick=e=>{if(e.target===pop)shut()};pop.querySelector('#bX').onclick=shut;
   pop.querySelector('#bGo').onclick=async()=>{const n=pop.querySelector('#bN').value.trim(),em=pop.querySelector('#bE').value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(em)){pop.querySelector('#bErr').textContent='Add your name and a real email.';return}
    const g=pop.querySelector('#bGo');g.disabled=true;g.textContent='Sending...';
-   try{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Market request: '+l.title+' from '+n,Item:l.title,Seller:l.seller_name,Price:'$'+$m(+l.price),Shipping:+l.shipping?'$'+$m(+l.shipping):'Free / pickup','Laser Lab fee':'$'+$m(l.price*FEE)+' ('+Math.round(FEE*100)+'%)','Seller gets':'$'+$m(l.price*(1-FEE)),Buyer:n,email:em,Message:pop.querySelector('#bM').value.trim()||'-','Listing ID':l.id,_template:'table',_captcha:'false'})});const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false')throw 0;
+   try{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Market request: '+l.title+' from '+n,Item:l.title,Seller:l.seller_name,Price:'$'+$m(+l.price),'Shipping (seller pays)':'$'+$m(+l.shipping),'Laser Lab fee':'$'+$m(l.price*FEE)+' ('+Math.round(FEE*100)+'%)','Seller gets':'$'+$m(l.price*(1-FEE)-l.shipping),Buyer:n,email:em,Message:pop.querySelector('#bM').value.trim()||'-','Listing ID':l.id,_template:'table',_captcha:'false'})});const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false')throw 0;
     pop.querySelector('.mpop-c').innerHTML='<h3>Request sent!</h3><p>Liam will email you soon to set up payment.</p><div class="mpop-b"><button class="btn" id="bX2">OK</button></div>';pop.querySelector('#bX2').onclick=shut}
    catch(_){pop.querySelector('#bErr').textContent="Couldn't send right now. Email "+ORDER_EMAIL+' instead.';g.disabled=false;g.textContent='Send request'}}}
  let t;const find=async()=>{const q=$('#adQ').value.trim();if(!q){$('#adList').innerHTML='<p class="note">Type to find a customer.</p>';return}
