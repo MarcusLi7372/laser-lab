@@ -449,6 +449,22 @@ button,a,.card,.pod{-webkit-tap-highlight-color:transparent}
 .tagline .tw{display:inline-flex;white-space:nowrap}
 @media(max-width:480px){.tagline{letter-spacing:.16em;font-size:12px;row-gap:4px}}
 #grid .card.cw0{animation-play-state:paused}
+.adbar{position:fixed;z-index:45;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 28px)}
+.edbtn{background:linear-gradient(135deg,#FF7A1F,#E8321E);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 10px 24px -10px rgba(255,122,31,.7);cursor:pointer}
+.edbtn.alt{background:rgba(23,23,28,.9);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+body.ascust #edBtn,body.ascust #adminBox{display:none!important}body.ascust .edbtn.alt{border-color:var(--orange);color:var(--orange)}
+body.editing [data-ek]{outline:2px dashed var(--orange);outline-offset:4px;border-radius:4px;cursor:text}
+body.editing [data-ek]:focus{outline-style:solid;background:rgba(255,122,31,.08)}
+body.editing h1.layered span{clip-path:none!important}
+body.editing .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.edp{position:fixed;z-index:95;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:58vh;overflow:auto;background:rgba(23,23,28,.97);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px -16px rgba(0,0,0,.8);padding:16px;display:grid;gap:12px;color:var(--ink)}
+.edp h4{margin:0;font-family:var(--font-display);font-size:20px;color:var(--orange)}
+.edp p{margin:0;font-size:13px;color:var(--muted)}
+.edp .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:10px}
+.edp label{display:grid;gap:4px;font-size:12px;font-weight:700}
+.edp input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--card)}
+.edp select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.edp .row2{display:flex;flex-wrap:wrap;gap:8px}.edp .row2 button{border-radius:999px;padding:10px 16px;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}.edp .row2 #edSave{background:linear-gradient(135deg,#FF7A1F,#E8321E);border:0;color:#fff}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -821,13 +837,13 @@ const MARKET_FEE=0.05;
  window.llSetMode=m=>setMode(m);
  $('#accSeg').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
  async function load(){if(!sb)return;const {data:{session}}=await sb.auth.getSession();sbUser=session?.user?.id||null;
-  if(!session){ME.card=null;ME.mem=null;ME.admin=false;if(location.hash==='#market')llMarket();$('#accOut').hidden=false;$('#accIn').hidden=true;$('#tabAcc').textContent='Sign in';return}
+  if(!session){ME.card=null;ME.mem=null;ME.admin=false;document.dispatchEvent(new CustomEvent('ll-admin',{detail:false}));if(location.hash==='#market')llMarket();$('#accOut').hidden=false;$('#accIn').hidden=true;$('#tabAcc').textContent='Sign in';return}
   const nm=session.user.user_metadata?.name||'';const {data:c,error}=await sb.rpc('ll_my_card',{p_name:nm});if(error){$('#aErr').textContent="Couldn't load your card.";return}
   ME.card=c;$('#accOut').hidden=true;$('#accIn').hidden=false;$('#tabAcc').textContent='My card';
   $('#hiName').textContent='hi '+((c.name||'').split(' ')[0]||'there')+'!';$('#cardCode').textContent=c.code;
   const n=Math.min(6,c.stamps);$('#myStamps').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<n?'on':i===5?'gift':''}" style="animation-delay:${i*.08}s">${i<n?STAR:''}</i>`).join('');
   $('#cardMsg').textContent=c.stamps>=6?'Your free Flexi animal is ready! Tell Liam on your next order.':(6-c.stamps)+' more stamp'+(6-c.stamps===1?'':'s')+' to a free Flexi animal';
-  const r=await sb.rpc('ll_is_admin');admin=!!r.data;$('#adminBox').hidden=!admin;ME.admin=admin;await loadMem();loadBuys();if(admin){loadApps();loadReqs()}}
+  const r=await sb.rpc('ll_is_admin');admin=!!r.data;$('#adminBox').hidden=!admin;ME.admin=admin;window.llSb=sb;document.dispatchEvent(new CustomEvent('ll-admin',{detail:admin}));await loadMem();loadBuys();if(admin){loadApps();loadReqs()}}
 
  /* ---- team membership (apply -> Liam approves) ---- */
  async function loadMem(){const {data}=await sb.from('ll_members').select('*').maybeSingle();ME.mem=data||null;const st=$('#memState'),f=$('#memForm');
@@ -1279,5 +1295,48 @@ LiquidGlass(document.querySelector('.dock'),{ind:document.querySelector('.dock-i
 function scan(){document.querySelectorAll('#grid .card:not(.cw1)').forEach(function(c){c.classList.add('cw1');var r=c.getBoundingClientRect();if(r.top>innerHeight){c.classList.add('cw0');io.observe(c)}})}
 var g=document.getElementById('grid');if(g){new MutationObserver(scan).observe(g,{childList:true});scan()}})();</script>
 <script>LeanText(document.querySelector('section.hero .hero-txt'),{skip:'h1.layered',letterAt:40,wmove:3,wturn:4,delay:900});JellyScroll('#grid > *, #mkGrid > *');CurveWall(document.getElementById('iggrid'),{max:190});XRay(document.getElementById('prImg'),{label:'layers + infill',hint:matchMedia('(hover:hover)').matches?'Hover to see inside the print':'Touch to see inside the print'});</script>
+<div class="adbar" id="adBar" hidden><button class="edbtn" id="edBtn" type="button">Edit site</button><button class="edbtn alt" id="cvBtn" type="button" aria-pressed="false">View as customer</button></div>
+<div class="edp" id="edP" hidden role="dialog" aria-label="Edit the site">
+ <h4>edit your site</h4>
+ <p>Tap any outlined text on the page to change it. Colours and fonts are below. Nothing changes for customers until you press Save.</p>
+ <div class="g"><label>Orange<input type="color" id="edC1"></label><label>Red<input type="color" id="edC2"></label><label>Background<input type="color" id="edC3"></label><label>Cards<input type="color" id="edC4"></label><label>Text<input type="color" id="edC5"></label></div>
+ <div class="g"><label>Heading font<select id="edF1"></select></label><label>Body font<select id="edF2"></select></label></div>
+ <div class="row2"><button id="edSave" type="button">Save</button><button id="edCancel" type="button">Cancel</button><button id="edReset" type="button">Reset to original</button></div>
+</div>
+<script>(function(){var $=function(q){return document.querySelector(q)},sb=null,isAdmin=false;
+ var DEF={orange:'#FF7A1F',red:'#E8321E',bg:'#09090B',card:'#17171C',ink:'#FFF5EC'},HF=['Unbounded','Bungee','Syne','Space Grotesk','Righteous','Archivo Black','Rubik Mono One'],BF=['Manrope','Inter','Poppins','DM Sans','Nunito','Work Sans'];
+ var EDSEL='h1.layered > span, .hero-txt > p, main h2:not([id]), main h3:not([id]):not([style]), main p:not([id]):not(.err):not(.note):not(.empty)',SKIP='#adminBox,.lf,#grid,#mkGrid,.dock,header,.edp,.adbar,#accIn,#accOut form,.pr,.cart,dialog';
+ var S={theme:null,fonts:null,text:{}},orig=null;
+ function loadFont(f){if(!f||document.getElementById('gf-'+f))return;var l=document.createElement('link');l.id='gf-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;600;700;800&display=swap';document.head.appendChild(l)}
+ function els(){return [].filter.call(document.querySelectorAll(EDSEL),function(el){return !el.closest(SKIP)&&el.textContent.trim()&&!el.querySelector('input,button,select,a')})}
+ function tag(){var L=els();L.forEach(function(el,i){if(!el.dataset.ek){el.dataset.ek='e'+i;el.dataset.eo=el.textContent.trim()}});return L}
+ function apply(){var r=document.documentElement.style,t=S.theme||{},f=S.fonts||{};
+  if(t.orange)r.setProperty('--orange',t.orange);if(t.red)r.setProperty('--red',t.red);if(t.orange||t.red)r.setProperty('--hot','linear-gradient(100deg,'+(t.red||DEF.red)+','+(t.orange||DEF.orange)+')');
+  if(t.bg)r.setProperty('--bg',t.bg);if(t.card)r.setProperty('--card',t.card);if(t.ink)r.setProperty('--ink',t.ink);
+  if(f.head&&f.head!=='Unbounded'){loadFont(f.head);r.setProperty('--font-display','"'+f.head+'",Unbounded,sans-serif')}
+  if(f.body&&f.body!=='Manrope'){loadFont(f.body);document.body.style.fontFamily='"'+f.body+'",Manrope,system-ui,sans-serif'}
+  tag().forEach(function(el){var v=S.text[el.dataset.ek];if(v&&v.o===el.dataset.eo&&v.t!==el.textContent.trim())el.textContent=v.t})}
+ function client(){return window.llSb||(window.supabase&&(window.__llro||(window.__llro=supabase.createClient('https://exeupgnbqonkvcvseqmg.supabase.co','sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR',{auth:{persistSession:false,storageKey:'ll-ro'}}))))}
+ async function load(){var c=client();if(!c)return;var r=await c.from('ll_site_settings').select('key,value');(r.data||[]).forEach(function(x){if(x.key==='text')S.text=x.value||{};else S[x.key]=x.value});setTimeout(apply,1800)}
+ load();
+ HF.forEach(function(f){$('#edF1').add(new Option(f,f))});BF.forEach(function(f){$('#edF2').add(new Option(f,f))});
+ document.addEventListener('ll-admin',function(e){isAdmin=!!e.detail;sb=window.llSb;$('#adBar').hidden=!isAdmin||document.body.classList.contains('editing')});
+ function open(){orig=JSON.parse(JSON.stringify(S));var t=Object.assign({},DEF,S.theme||{});$('#edC1').value=t.orange;$('#edC2').value=t.red;$('#edC3').value=t.bg;$('#edC4').value=t.card;$('#edC5').value=t.ink;
+  $('#edF1').value=(S.fonts||{}).head||'Unbounded';$('#edF2').value=(S.fonts||{}).body||'Manrope';
+  tag().forEach(function(el){el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')});
+  document.body.classList.add('editing');$('#edP').hidden=false;$('#adBar').hidden=true}
+ function close(){document.querySelectorAll('[data-ek]').forEach(function(el){el.removeAttribute('contenteditable')});document.body.classList.remove('editing');$('#edP').hidden=true;$('#adBar').hidden=!isAdmin}
+ function live(){S.theme={orange:$('#edC1').value,red:$('#edC2').value,bg:$('#edC3').value,card:$('#edC4').value,ink:$('#edC5').value};S.fonts={head:$('#edF1').value,body:$('#edF2').value};apply()}
+ ['#edC1','#edC2','#edC3','#edC4','#edC5','#edF1','#edF2'].forEach(function(id){$(id).addEventListener('input',live)});
+ $('#edBtn').onclick=open;
+ function cust(on){document.body.classList.toggle('ascust',on);$('#cvBtn').textContent=on?'Back to admin view':'View as customer';$('#cvBtn').setAttribute('aria-pressed',on);try{sessionStorage.setItem('llCust',on?'1':'')}catch(e){}}
+ $('#cvBtn').onclick=function(){cust(!document.body.classList.contains('ascust'))};try{if(sessionStorage.getItem('llCust'))cust(true)}catch(e){}
+ $('#edCancel').onclick=function(){location.reload()};
+ $('#edSave').onclick=async function(){if(!sb)return;var text=Object.assign({},S.text);document.querySelectorAll('[data-ek]').forEach(function(el){var now=el.textContent.trim();if(now!==el.dataset.eo)text[el.dataset.ek]={o:el.dataset.eo,t:now};else delete text[el.dataset.ek]});S.text=text;
+  var now=new Date().toISOString(),rows=[{key:'theme',value:S.theme||DEF,updated_at:now},{key:'fonts',value:S.fonts||{head:'Unbounded',body:'Manrope'},updated_at:now},{key:'text',value:text,updated_at:now}];
+  var r=await sb.from('ll_site_settings').upsert(rows);if(r.error){if(typeof toast==='function')toast("Couldn't save. Try again.");return}if(typeof toast==='function')toast('Saved! Customers see it now.');close()};
+ $('#edReset').onclick=async function(){var b=$('#edReset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset everything';setTimeout(function(){delete b.dataset.sure;b.textContent='Reset to original'},4000);return}
+  if(!sb)return;var r=await sb.from('ll_site_settings').delete().in('key',['theme','fonts','text']);if(r.error)return;location.reload()};
+})();</script>
 </body>
 </html>
